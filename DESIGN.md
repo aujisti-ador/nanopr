@@ -37,13 +37,24 @@ Semantic tokens are defined in `src/styles/global.css`. Never hard-code hex in c
 | `--slate-800`  | `#1E2A3A` | Body text on light. |
 | `--white`      | `#FFFFFF` | Surfaces, text on dark. |
 
-### Accent (signature)
+### Accents — dual system (navy + coral + teal, per the client color reference)
+**Teal = health/data signature. Coral = action/energy.** Navy is the base.
 | Token | Hex | Use |
 |---|---|---|
-| `--accent`      | `#00C2C7` | Primary accent — bioimpedance cyan. CTAs, active states, key numbers. |
-| `--accent-600`  | `#00A0A6` | Accent hover/pressed. |
-| `--accent-glow` | `rgba(0,194,199,.35)` | Ambient glows, focus rings, chart lines. |
-| `--electric`    | `#3B82F6` | Secondary accent — links, subtle data highlights (use sparingly). |
+| `--accent`      | `#00C2C7` | Teal signature — eyebrows, BIA wave, logo mark, metric/data tints, focus rings. |
+| `--accent-600`  | `#00A0A6` | Teal on light (AA text), hover. |
+| `--accent-glow` | `rgba(0,194,199,.35)` | Teal ambient glow. |
+| `--electric`    | `#3B82F6` | Tertiary — links, subtle data highlights (sparingly). |
+| `--warm`        | `#FF6A3D` | Coral — floating stat badges, glows, highlights. |
+| `--warm-600`    | `#EC5124` | **Primary button fill** (AA-large w/ white text). |
+| `--warm-700`    | `#D8451A` | Coral button hover/pressed. |
+| `--warm-glow`   | `rgba(255,106,61,.4)` | Coral ambient glow / badge shadow. |
+
+**Button rule:** `.btn--primary` = coral (`--warm-600`, white text). `.btn--accent` = teal
+(for the rare teal CTA). Keep eyebrows teal; keep primary actions coral.
+
+**Signature moments (from the reference):** floating coral stat card on the hero product,
+a numbered **stats band** (colored top-tick per figure), circular colored metric icons.
 
 ### Metric semantic colors (for the 13 metrics + charts — accessible, consistent)
 `--m-fat #F4A23B` · `--m-muscle #E4572E` · `--m-water #12B5D6` · `--m-bone #8B9DB0` ·

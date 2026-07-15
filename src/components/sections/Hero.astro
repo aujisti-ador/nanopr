@@ -10,7 +10,8 @@ const { dict } = Astro.props;
 const h = dict.hero;
 ---
 <section class="hero on-dark" aria-labelledby="hero-title">
-  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--teal" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--warm" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__copy">
       <span class="eyebrow hero__eyebrow">{h.eyebrow}</span>
@@ -33,6 +34,10 @@ const h = dict.hero;
       <div class="hero__chip hero__chip--1"><Icon name="bluetooth" size={16} /><span>Bluetooth 5.0</span></div>
       <div class="hero__chip hero__chip--2"><Icon name="heart" size={16} /><span>{dict.metrics.items[9].name}</span></div>
       <div class="hero__chip hero__chip--3"><Icon name="fat" size={16} /><span>{dict.metrics.items[2].name}</span></div>
+      <div class="hero__statcard">
+        <span class="hero__statcard-num">{dict.metrics.count}</span>
+        <span class="hero__statcard-label">{dict.metrics.countLabel}</span>
+      </div>
     </div>
   </div>
   <span class="sr-only">{h.imageAlt}</span>
@@ -48,14 +53,24 @@ const h = dict.hero;
   }
   .hero__glow {
     position: absolute;
-    right: 8%;
-    top: 20%;
     width: 42vw;
     max-width: 620px;
     aspect-ratio: 1;
-    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 62%);
     filter: blur(20px);
     pointer-events: none;
+  }
+  .hero__glow--teal {
+    right: 6%;
+    top: 14%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 62%);
+  }
+  .hero__glow--warm {
+    right: 24%;
+    bottom: 2%;
+    width: 34vw;
+    max-width: 480px;
+    background: radial-gradient(circle, var(--warm-glow) 0%, transparent 64%);
+    opacity: 0.75;
   }
   .hero__grid {
     position: relative;
@@ -147,9 +162,41 @@ const h = dict.hero;
   .hero__chip :global(svg) {
     color: var(--accent);
   }
-  .hero__chip--1 { top: 10%; left: 2%; animation-delay: -1s; }
-  .hero__chip--2 { top: 42%; right: 0%; animation-delay: -3s; }
-  .hero__chip--3 { bottom: 12%; left: 6%; animation-delay: -2s; }
+  .hero__chip--1 { top: 8%; left: 0%; animation-delay: -1s; }
+  .hero__chip--2 { top: 40%; right: -2%; animation-delay: -3s; }
+  .hero__chip--3 { bottom: 22%; left: 2%; animation-delay: -2s; }
+
+  /* Floating stat card — coral, the "hero number" from the reference */
+  .hero__statcard {
+    position: absolute;
+    right: 0%;
+    bottom: 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.15rem;
+    border-radius: var(--r-lg);
+    background: linear-gradient(150deg, var(--warm), var(--warm-700));
+    color: var(--white);
+    box-shadow: 0 16px 36px var(--warm-glow);
+    animation: float 6s ease-in-out infinite;
+    animation-delay: -4s;
+  }
+  .hero__statcard-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero__statcard-label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0.95;
+    margin-top: 0.15rem;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .hero__scale, .hero__chip { animation: none; }

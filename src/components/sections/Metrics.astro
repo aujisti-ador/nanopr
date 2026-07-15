@@ -70,7 +70,7 @@ const tints: Record<string, string> = {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(3.5rem, 8vw, 5.5rem);
-    background: linear-gradient(135deg, var(--accent), var(--electric));
+    background: linear-gradient(135deg, var(--warm), var(--accent));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -104,12 +104,17 @@ const tints: Record<string, string> = {
   .metric-card__icon {
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: var(--r-md);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
     color: var(--tint);
-    background: color-mix(in srgb, var(--tint) 12%, transparent);
+    background: color-mix(in srgb, var(--tint) 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 22%, transparent);
     margin-bottom: 1rem;
+    transition: transform var(--dur-std) var(--ease);
+  }
+  .metric-card:hover .metric-card__icon {
+    transform: scale(1.08);
   }
   .metric-card__name {
     font-size: var(--fs-h3);

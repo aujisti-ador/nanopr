@@ -5,6 +5,7 @@ import { getDict } from '../i18n/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from './sections/Hero.astro';
 import Reframe from './sections/Reframe.astro';
+import Stats from './sections/Stats.astro';
 import Metrics from './sections/Metrics.astro';
 import BodyMap from './sections/BodyMap.astro';
 import HowItWorks from './sections/HowItWorks.astro';
@@ -21,6 +22,7 @@ const dict = getDict(locale);
 ---
 <BaseLayout dict={dict} locale={locale}>
   <Hero dict={dict} />
+  <Stats dict={dict} />
   <Reframe dict={dict} />
   <Metrics dict={dict} locale={locale} />
   <BodyMap dict={dict} />

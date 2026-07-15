@@ -75,11 +75,18 @@
   --slate-800: #1e2a3a;
   --white: #ffffff;
 
-  /* Accent */
+  /* Accent — teal = health/data signature */
   --accent: #00c2c7;
   --accent-600: #00a0a6;
   --accent-glow: rgba(0, 194, 199, 0.35);
   --electric: #3b82f6;
+
+  /* Warm — coral = action/energy (primary CTAs, floating badges, highlights) */
+  --warm: #ff6a3d;
+  --warm-600: #ec5124; /* button fill: AA-large with white text */
+  --warm-700: #d8451a;
+  --warm-glow: rgba(255, 106, 61, 0.4);
+  --warm-050: #fff2ee;
 
   /* Metric semantic colors */
   --m-fat: #f4a23b;
@@ -281,11 +288,20 @@ button {
   transform: translateY(1px) scale(0.99);
 }
 .btn--primary {
-  background: var(--accent);
-  color: var(--ink);
-  box-shadow: 0 6px 20px rgba(0, 194, 199, 0.35);
+  background: var(--warm-600);
+  color: var(--white);
+  box-shadow: 0 8px 22px var(--warm-glow);
 }
 .btn--primary:hover {
+  background: var(--warm-700);
+  color: var(--white);
+}
+.btn--accent {
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 8px 22px var(--accent-glow);
+}
+.btn--accent:hover {
   background: var(--accent-600);
   color: var(--white);
 }

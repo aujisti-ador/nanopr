@@ -3,7 +3,7 @@ import type { Dict, Locale } from '../i18n/config';
 import { LOCALES, localeMeta, localeHome } from '../i18n/config';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { contact, internationalOffices, socials } from '../data/site';
+import { contact, socials } from '../data/site';
 
 interface Props {
   dict: Dict;
@@ -46,7 +46,7 @@ const activeSocials = socials.filter((s) => s.href);
       </ul>
     </nav>
 
-    <div class="site-footer__col">
+    <address class="site-footer__col">
       <h2 class="site-footer__heading">{f.contactTitle}</h2>
       <ul class="site-footer__contact">
         <li><Icon name="location" size={16} /><span>{contact.addressBD}</span></li>
@@ -54,19 +54,7 @@ const activeSocials = socials.filter((s) => s.href);
         <li><Icon name="mail" size={16} /><a href={contact.emailHref}>{contact.email}</a></li>
         <li><Icon name="clock" size={16} /><span>{f.hours}</span></li>
       </ul>
-    </div>
-
-    <div class="site-footer__col">
-      <h2 class="site-footer__heading">{f.internationalTitle}</h2>
-      <ul class="site-footer__intl">
-        {internationalOffices.map((o) => (
-          <li>
-            <strong>{o.name}</strong>
-            <span>{o.address}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    </address>
   </div>
 
   <div class="container site-footer__legalrow">
@@ -98,9 +86,12 @@ const activeSocials = socials.filter((s) => s.href);
   }
   .site-footer__grid {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1.4fr 1.4fr;
+    grid-template-columns: 1.8fr 1fr 1.7fr;
     gap: 2.5rem;
     padding-bottom: 2.5rem;
+  }
+  .site-footer__col {
+    font-style: normal;
   }
   .site-footer__tagline {
     margin-top: 1rem;

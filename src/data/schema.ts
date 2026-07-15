@@ -5,7 +5,7 @@
  */
 import type { Dict, Locale } from '../i18n/config';
 import { localeUrl } from '../i18n/config';
-import { product, contact, internationalOffices } from './site';
+import { product, contact } from './site';
 
 export function buildSchema(dict: Dict, locale: Locale, site: string | URL | undefined, ogImage: string) {
   const origin = site ? new URL(site).origin : 'https://nanoprocessor.net';
@@ -36,11 +36,6 @@ export function buildSchema(dict: Dict, locale: Locale, site: string | URL | und
       areaServed: 'BD',
       availableLanguage: ['en', 'bn'],
     },
-    location: internationalOffices.map((o) => ({
-      '@type': 'Place',
-      name: o.name,
-      address: o.address,
-    })),
   };
 
   const prod = {

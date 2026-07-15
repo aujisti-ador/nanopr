@@ -8,6 +8,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "bg": "node scripts/remove-bg.mjs",
     "astro": "astro"
   },
   "dependencies": {

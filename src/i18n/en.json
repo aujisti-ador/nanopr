@@ -39,6 +39,14 @@
     "title": "It isn't a bathroom scale. It's a health check you can stand on.",
     "body": "Weight alone doesn't tell you whether you're gaining muscle, losing fat, or holding water. The NPSWS 002 uses an advanced tetra-polar sensor array to break your weight down into the metrics that actually describe your health — so every weigh-in means something."
   },
+  "stats": {
+    "items": [
+      { "value": "13", "label": "Body metrics measured" },
+      { "value": "180 kg", "label": "Weight capacity" },
+      { "value": "< 30s", "label": "Per full reading" },
+      { "value": "3 yr", "label": "Guarantee" }
+    ]
+  },
   "metrics": {
     "eyebrow": "13 measurements, one step",
     "title": "Every weigh-in, a full body-composition report",
