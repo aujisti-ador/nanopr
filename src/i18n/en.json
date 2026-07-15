@@ -122,6 +122,11 @@
   "specs": {
     "eyebrow": "Technical specifications",
     "title": "The complete spec sheet",
+    "boxNote": "Straight from the box",
+    "boxFront": "Packaging — front",
+    "boxBack": "On-box specifications panel",
+    "boxAltFront": "Nano Processor NPSWS 002 retail box front — body composition analyzer",
+    "boxAltBack": "Nano Processor NPSWS 002 box back showing the full technical specification panel",
     "rows": [
       { "label": "Model", "value": "NPSWS 002" },
       { "label": "Capacity", "value": "200 g – 180 kg (0.4 – 400 lb)" },
