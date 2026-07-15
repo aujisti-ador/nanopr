@@ -59,13 +59,41 @@ Node 18+ required (developed on Node 20).
 4. **Legal pages** — footer links are placeholders; add real Privacy/Terms/Warranty pages.
 5. **Price / reviews** — intentionally omitted from schema until confirmed (avoids penalties).
 
+## Docker
+
+```bash
+# Production: build the static site and serve it with nginx
+docker compose up -d --build           # → http://localhost:8080
+
+# Development: hot-reloading Astro dev server
+docker compose --profile dev up dev    # → http://localhost:4321
+
+docker compose down                    # stop
+```
+
+The production image is multi-stage (Node builds → nginx serves `dist/`), so the final image
+carries no Node runtime. `nginx.conf` applies clean URLs, gzip, immutable caching for hashed
+assets/fonts, and the security headers. A container `HEALTHCHECK` probes the homepage.
+
 ## Deploy
 
-Static output in `dist/` — host anywhere (Netlify, Cloudflare Pages, Vercel, S3+CDN, nginx).
+Static output in `dist/` — host anywhere (Netlify, Cloudflare Pages, Vercel, S3+CDN, nginx, or the
+Docker image above).
 
 - `public/_headers` sets long-lived immutable caching for hashed assets & fonts and revalidation
-  for HTML (works on Netlify / Cloudflare Pages). For nginx/Vercel, mirror that policy.
+  for HTML (works on Netlify / Cloudflare Pages). For nginx/Vercel, mirror that policy — the
+  bundled `nginx.conf` already does.
 - Enforce one host (301 `www` ↔ non-`www`) and HTTPS at the host/CDN level.
+
+## Git
+
+Initialised on `main` with an initial commit. `.gitignore` excludes `node_modules/`, `dist/`,
+and `.astro/`. Add a remote and push when ready:
+
+```bash
+git remote add origin <your-repo-url>
+git push -u origin main
+```
 
 ## Verified contact facts
 
