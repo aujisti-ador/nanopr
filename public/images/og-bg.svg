@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123163"/>
+      <stop offset="0.5" stop-color="#0c2143"/>
+      <stop offset="1" stop-color="#081427"/>
+    </linearGradient>
+    <radialGradient id="glowT" cx="0.82" cy="0.32" r="0.5">
+      <stop offset="0" stop-color="#00c2c7" stop-opacity="0.38"/><stop offset="1" stop-color="#00c2c7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowW" cx="0.68" cy="0.85" r="0.42">
+      <stop offset="0" stop-color="#ff6a3d" stop-opacity="0.34"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glowT)"/>
+  <rect width="1200" height="630" fill="url(#glowW)"/>
+
+  <g transform="translate(80 66)">
+    <rect x="0" y="0" width="50" height="50" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+    <path d="M14 39V21c0-3.4 2.6-5.9 6-5.9 3.2 0 5.7 2.4 5.7 6V39" fill="none" stroke="#ffffff" stroke-width="3.3" stroke-linecap="round"/>
+    <path d="M26 39V14h3v25" fill="none" stroke="#00c2c7" stroke-width="3.3" stroke-linecap="round"/>
+    <path d="M11 28c6 4.4 14 4.4 20 0" fill="none" stroke="#00c2c7" stroke-width="2.9" stroke-linecap="round"/>
+    <text x="66" y="25" font-family="'Sora','Segoe UI',sans-serif" font-size="21" font-weight="700" fill="#ffffff" letter-spacing="0.5">NANO PROCESSOR</text>
+    <text x="66" y="43" font-family="'Inter','Segoe UI',sans-serif" font-size="10.5" font-weight="500" fill="#9aa7b6" letter-spacing="2">BIOMEDICAL RESEARCH &amp; DEVELOPMENT</text>
+  </g>
+
+  <g transform="translate(80 210)">
+    <text font-family="'Sora','Segoe UI',sans-serif" font-size="62" font-weight="700" fill="#ffffff" letter-spacing="-1">
+      <tspan x="0" y="0">Your whole body,</tspan>
+      <tspan x="0" y="76">in one step.</tspan>
+    </text>
+    <text x="0" y="150" font-family="'Inter','Segoe UI',sans-serif" font-size="25" font-weight="400" fill="#b9c4d2">
+      <tspan x="0" y="150">13 body-composition metrics · Bluetooth &amp; Wi-Fi</tspan>
+      <tspan x="0" y="187">iOS &amp; Android app · NPSWS 002</tspan>
+    </text>
+    <rect x="0" y="222" width="220" height="6" rx="3" fill="#ff6a3d"/>
+  </g>
+</svg>

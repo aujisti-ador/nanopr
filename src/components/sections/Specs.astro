@@ -1,6 +1,7 @@
 ---
 import type { Dict } from '../../i18n/config';
-import ScaleIllustration from '../ScaleIllustration.astro';
+import { Image } from 'astro:assets';
+import productHero from '../../assets/product-hero.png';
 interface Props { dict: Dict; }
 const { dict } = Astro.props;
 const s = dict.specs;
@@ -10,8 +11,15 @@ const s = dict.specs;
     <div class="specs__aside reveal">
       <span class="eyebrow">{s.eyebrow}</span>
       <h2 id="specs-title" class="section-title">{s.title}</h2>
-      <div class="specs__viz" aria-hidden="true">
-        <ScaleIllustration readout={dict.hero.readout} unit={dict.hero.readoutUnit} />
+      <div class="specs__viz">
+        <Image
+          src={productHero}
+          alt={dict.hero.imageAlt}
+          widths={[260, 420]}
+          sizes="260px"
+          loading="lazy"
+          format="avif"
+        />
       </div>
     </div>
     <dl class="specs__table reveal">

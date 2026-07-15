@@ -1,7 +1,8 @@
 ---
 import type { Dict } from '../../i18n/config';
+import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import ScaleIllustration from '../ScaleIllustration.astro';
+import productHero from '../../assets/product-hero.png';
 
 interface Props {
   dict: Dict;
@@ -30,7 +31,16 @@ const h = dict.hero;
     </div>
 
     <div class="hero__product">
-      <ScaleIllustration readout={h.readout} unit={h.readoutUnit} class="hero__scale" />
+      <Image
+        src={productHero}
+        alt={h.imageAlt}
+        class="hero__scale"
+        widths={[380, 560, 760]}
+        sizes="(max-width: 860px) 64vw, 420px"
+        loading="eager"
+        fetchpriority="high"
+        format="avif"
+      />
       <div class="hero__chip hero__chip--1"><Icon name="bluetooth" size={16} /><span>Bluetooth 5.0</span></div>
       <div class="hero__chip hero__chip--2"><Icon name="heart" size={16} /><span>{dict.metrics.items[9].name}</span></div>
       <div class="hero__chip hero__chip--3"><Icon name="fat" size={16} /><span>{dict.metrics.items[2].name}</span></div>
@@ -137,7 +147,10 @@ const h = dict.hero;
     place-items: center;
   }
   .hero__scale {
-    max-width: min(74%, 380px);
+    width: min(88%, 470px);
+    height: auto;
+    filter: drop-shadow(0 32px 48px rgba(4, 16, 42, 0.55))
+      drop-shadow(0 0 60px var(--accent-glow));
     animation: float 6s ease-in-out infinite;
   }
   @keyframes float {
@@ -209,6 +222,6 @@ const h = dict.hero;
     .hero__title, .hero__subtitle { margin-inline: auto; }
     .hero__badges, .hero__ctas { justify-content: center; }
     .hero__product { order: -1; }
-    .hero__scale { max-width: min(64%, 300px); }
+    .hero__scale { width: min(82%, 360px); }
   }
 </style>

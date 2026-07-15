@@ -47,7 +47,7 @@ export function buildSchema(dict: Dict, locale: Locale, site: string | URL | und
     mpn: product.model,
     category: 'Body Composition Scale',
     description: dict.meta.description,
-    image: [`${origin}${ogImage}`, `${origin}/images/product-front.png`],
+    image: [`${origin}/images/product-hero.webp`, `${origin}${ogImage}`],
     brand: { '@type': 'Brand', name: product.brand },
     manufacturer: { '@id': orgId },
     additionalProperty: [
