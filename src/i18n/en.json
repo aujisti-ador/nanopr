@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "Nano Processor Smart Body Composition Scale | NPSWS 002",
+    "description": "Nano Processor NPSWS 002 smart scale measures weight, body fat, BMI, muscle & visceral fat via Bluetooth/WiFi with a free iOS & Android app. 180 kg capacity.",
+    "ogImageAlt": "Nano Processor NPSWS 002 smart body composition scale",
+    "keywords": "smart body composition scale, body fat scale, bluetooth weight scale, smart scale with app, body composition analyzer, BMI scale, visceral fat, muscle mass scale"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "brandTagline": "Biomedical Research & Development",
+    "features": "Metrics",
+    "how": "How it works",
+    "app": "App",
+    "specs": "Specs",
+    "faq": "FAQ",
+    "cta": "Where to buy",
+    "langLabel": "Language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Nano Processor · NPSWS 002",
+    "title": "Your whole body, in one step.",
+    "subtitle": "A smart body composition scale that reads 13 health metrics — from body fat to heart rate — and syncs them to your phone in under 30 seconds.",
+    "ctaPrimary": "Where to buy",
+    "ctaSecondary": "Explore the metrics",
+    "trustLine": "Backed by a 3-year guarantee",
+    "badges": [
+      "Bluetooth 5.0 + Wi-Fi",
+      "180 kg / 400 lb",
+      "iOS & Android app",
+      "Medical-grade glass"
+    ],
+    "readout": "72.0",
+    "readoutUnit": "kg",
+    "imageAlt": "Nano Processor NPSWS 002 smart body composition scale, navy tempered glass with brushed-steel electrodes and a backlit display reading 72.0 kg"
+  },
+  "reframe": {
+    "eyebrow": "More than a number",
+    "title": "It isn't a bathroom scale. It's a health check you can stand on.",
+    "body": "Weight alone doesn't tell you whether you're gaining muscle, losing fat, or holding water. The NPSWS 002 uses an advanced tetra-polar sensor array to break your weight down into the metrics that actually describe your health — so every weigh-in means something."
+  },
+  "metrics": {
+    "eyebrow": "13 measurements, one step",
+    "title": "Every weigh-in, a full body-composition report",
+    "intro": "A gentle, imperceptible signal (bioelectrical impedance analysis) reads your body through four electrodes and turns it into a complete picture in the companion app.",
+    "count": "13",
+    "countLabel": "body metrics",
+    "whyLabel": "Why it matters",
+    "items": [
+      { "icon": "weight", "name": "Weight", "why": "Precise to 0.05 kg, from 200 g up to 180 kg (400 lb)." },
+      { "icon": "bmi", "name": "BMI", "why": "Your body mass index, calculated instantly from weight and height." },
+      { "icon": "fat", "name": "Body Fat %", "why": "Track real fat loss instead of guessing from the scale number." },
+      { "icon": "muscle", "name": "Muscle Mass", "why": "More muscle means a faster metabolism and more energy burned at rest." },
+      { "icon": "visceral", "name": "Visceral Fat", "why": "The fat around your organs — a key marker for long-term health risk." },
+      { "icon": "bmr", "name": "BMR", "why": "The calories your body burns at rest, to plan nutrition accurately." },
+      { "icon": "metabolic", "name": "Metabolic Age", "why": "How your metabolism compares to your actual age." },
+      { "icon": "score", "name": "Body Score", "why": "A single at-a-glance rating of your overall body composition." },
+      { "icon": "physique", "name": "Physique Type", "why": "Classifies your build across body types, from slim to muscular." },
+      { "icon": "heart", "name": "Heart Rate", "why": "A resting heart-rate reading, right from the platform." },
+      { "icon": "protein", "name": "Protein", "why": "Reflects muscle quality and how well nutrition supports your body." },
+      { "icon": "hydration", "name": "Hydration", "why": "Total body-water percentage — hydration underpins nearly every function." },
+      { "icon": "bone", "name": "Bone Mass", "why": "An estimate of bone-mineral content to gauge structural strength." }
+    ]
+  },
+  "bodyMap": {
+    "eyebrow": "See the difference, not just the number",
+    "title": "Watch fat fall and muscle build",
+    "body": "The app turns your readings into a clear body map and trend lines. Instead of a single number that swings with water and meals, you see the story over days, weeks and months — so you can tell whether a plan is really working.",
+    "points": [
+      "Colour-coded body view for fat, muscle and water",
+      "Trends across day, week, month and year",
+      "Status ranges so you know what's healthy for you"
+    ],
+    "imageAlt": "Illustration of a body-composition map highlighting fat, muscle and water distribution"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Three steps, thirty seconds",
+    "steps": [
+      { "num": "01", "title": "Step on, barefoot", "body": "Stand on the four brushed-steel electrodes. The scale wakes and weighs you the instant you step up." },
+      { "num": "02", "title": "Tetra-polar sensors read your body", "body": "A safe, imperceptible signal passes through your body. Muscle and water conduct it easily; fat resists it — that difference becomes your composition." },
+      { "num": "03", "title": "See everything in the app", "body": "Results sync over Bluetooth or Wi-Fi in seconds, saved to your profile and charted over time." }
+    ],
+    "biaNote": "Powered by bioelectrical impedance analysis (BIA) — the same technique used in professional body-composition assessment."
+  },
+  "app": {
+    "eyebrow": "The companion app",
+    "title": "Your progress, beautifully tracked",
+    "intro": "The free Nano Processor app (iOS & Android) stores every reading, charts your trends, and keeps the whole family on one scale.",
+    "features": [
+      { "title": "Unlimited family profiles", "body": "The scale recognises each person automatically and keeps their data private and separate." },
+      { "title": "Trends over time", "body": "Day, week, month and year graphs so you can see the direction, not the noise." },
+      { "title": "Syncs with your health apps", "body": "Connect to Apple Health and Google Health Connect to keep everything in one place." },
+      { "title": "Bluetooth 5.0 + Wi-Fi", "body": "Sync right beside the scale, or let Wi-Fi upload readings on its own." }
+    ],
+    "storeAppleAlt": "Download on the App Store",
+    "storeGoogleAlt": "Get it on Google Play",
+    "screensAlt": "Nano Processor app showing the body-composition dashboard, trend graphs and multiple user profiles"
+  },
+  "trust": {
+    "eyebrow": "Built to be trusted",
+    "title": "Precision you can rely on",
+    "intro": "Medical-grade hardware and honest measurement — the details that separate a real body-composition tool from an ordinary scale.",
+    "points": [
+      { "stat": "0.05 kg", "label": "Graduation", "desc": "High-resolution load cells resolve to 0.05 kg / 0.1 lb." },
+      { "stat": "4", "label": "Electrode sensors", "desc": "Advanced tetra-polar array for a more complete reading." },
+      { "stat": "180 kg", "label": "Capacity", "desc": "Supports 200 g to 180 kg (400 lb)." },
+      { "stat": "3 yr", "label": "Guarantee", "desc": "Backed by a 3-year manufacturer guarantee." }
+    ],
+    "materials": "Tempered, medical-grade toughened glass · Bluetooth 5.0 + dual-band Wi-Fi · overload & low-voltage indicators · auto-off in 30 s.",
+    "marksLabel": "Product carries the following markings",
+    "marks": ["CE", "UKCA", "FCC", "RoHS", "FDA", "WEEE"]
+  },
+  "specs": {
+    "eyebrow": "Technical specifications",
+    "title": "The complete spec sheet",
+    "rows": [
+      { "label": "Model", "value": "NPSWS 002" },
+      { "label": "Capacity", "value": "200 g – 180 kg (0.4 – 400 lb)" },
+      { "label": "Graduation", "value": "0.05 kg / 0.1 lb" },
+      { "label": "Units", "value": "kg / lb / st" },
+      { "label": "Measurement", "value": "Tetra-polar BIA (4 electrodes)" },
+      { "label": "Metrics", "value": "13 body-composition metrics" },
+      { "label": "Platform", "value": "Medical-grade toughened glass" },
+      { "label": "Display", "value": "Large-format luminous backlit LED" },
+      { "label": "Connectivity", "value": "Bluetooth 5.0 + dual-band Wi-Fi" },
+      { "label": "Compatibility", "value": "Android 6.0+ / iOS 11.0+" },
+      { "label": "Power", "value": "2 × AAA (auto-off 30 s)" },
+      { "label": "Operating range", "value": "5–35 °C, ≤ 90% RH non-condensing" },
+      { "label": "Guarantee", "value": "3 years" }
+    ]
+  },
+  "lifestyle": {
+    "eyebrow": "For everyone at home",
+    "title": "One scale for the whole family's health",
+    "body": "Whether you're building strength, managing weight, or simply keeping an eye on your health, the NPSWS 002 turns a daily habit into real insight — for every member of the household.",
+    "cta": "Where to buy",
+    "imageAlt": "Person stepping onto the Nano Processor smart scale in a bright, modern home"
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "title": "Good questions, honest answers",
+    "items": [
+      {
+        "q": "Are smart body composition scales accurate?",
+        "a": "They are highly accurate for weight and excellent for tracking trends over time. Body-fat and other composition readings use bioelectrical impedance analysis (BIA), so they are careful estimates — most useful when you compare readings taken under the same conditions rather than as a single absolute figure."
+      },
+      {
+        "q": "How does the scale measure body fat and muscle?",
+        "a": "Four electrodes send a safe, imperceptible low-level signal through your body. Muscle and water conduct it easily while fat resists it. The scale measures that resistance and, together with your height, age and sex, estimates your full body composition."
+      },
+      {
+        "q": "How should I use it for the most consistent results?",
+        "a": "Weigh in barefoot on a hard, flat surface, at the same time of day — ideally in the morning before eating or drinking. Consistency is what makes your trends meaningful."
+      },
+      {
+        "q": "Can the whole family use one scale?",
+        "a": "Yes. The app supports unlimited user profiles and the scale recognises each person automatically, keeping everyone's readings private and separate."
+      },
+      {
+        "q": "Do I need Wi-Fi, or does Bluetooth work on its own?",
+        "a": "Either works. Bluetooth 5.0 syncs to your phone when the app is open nearby; Wi-Fi lets the scale upload readings on its own, even when your phone isn't in the room."
+      },
+      {
+        "q": "Does it work with iPhone and Android?",
+        "a": "Yes — the free companion app supports iOS 11.0 and later and Android 6.0 and later, and can sync with Apple Health and Google Health Connect."
+      },
+      {
+        "q": "What is the weight capacity?",
+        "a": "The NPSWS 002 measures from 200 g up to 180 kg (400 lb), with a resolution of 0.05 kg / 0.1 lb."
+      },
+      {
+        "q": "Is it safe during pregnancy or with a pacemaker?",
+        "a": "BIA scales pass a tiny electrical signal through the body. As a standard precaution, people with a pacemaker or other implanted medical device should not use the body-composition feature, and anyone who is pregnant should consult their doctor first. You can still use it as a normal weight scale."
+      }
+    ]
+  },
+  "buy": {
+    "eyebrow": "Get the NPSWS 002",
+    "title": "Bring medical-grade body insight home",
+    "body": "Available in Bangladesh and shipping across the region. Contact our team for pricing, bulk orders and retail availability.",
+    "ctaPrimary": "Call to order",
+    "ctaRetail": "Find on Daraz",
+    "retailNote": "Retail listing link — to be added",
+    "enquire": "Or email us",
+    "phoneLabel": "Order & support"
+  },
+  "footer": {
+    "tagline": "Medical-grade body-composition insight, made for the home.",
+    "quickLinks": "Explore",
+    "contactTitle": "Contact",
+    "internationalTitle": "International",
+    "legalTitle": "Legal",
+    "legal": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Conditions",
+      "warranty": "Warranty & Returns"
+    },
+    "legalNote": "Policy pages coming soon.",
+    "hours": "Sun–Thu, 8:00 AM – 5:00 PM",
+    "rights": "All rights reserved.",
+    "companyName": "Nano Processor — Biomedical Research & Development Co.",
+    "disclaimer": "The NPSWS 002 is a consumer wellness device. Body-composition readings are estimates for personal tracking and are not a substitute for professional medical advice, diagnosis or treatment."
+  }
+}

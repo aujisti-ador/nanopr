@@ -1,0 +1,34 @@
+---
+/** Full home page composition, shared by the /en and /bn routes. */
+import type { Locale } from '../i18n/config';
+import { getDict } from '../i18n/config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './sections/Hero.astro';
+import Reframe from './sections/Reframe.astro';
+import Metrics from './sections/Metrics.astro';
+import BodyMap from './sections/BodyMap.astro';
+import HowItWorks from './sections/HowItWorks.astro';
+import AppShowcase from './sections/AppShowcase.astro';
+import Trust from './sections/Trust.astro';
+import Specs from './sections/Specs.astro';
+import Lifestyle from './sections/Lifestyle.astro';
+import Faq from './sections/Faq.astro';
+import Buy from './sections/Buy.astro';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const dict = getDict(locale);
+---
+<BaseLayout dict={dict} locale={locale}>
+  <Hero dict={dict} />
+  <Reframe dict={dict} />
+  <Metrics dict={dict} locale={locale} />
+  <BodyMap dict={dict} />
+  <HowItWorks dict={dict} />
+  <AppShowcase dict={dict} />
+  <Trust dict={dict} />
+  <Specs dict={dict} />
+  <Lifestyle dict={dict} />
+  <Faq dict={dict} />
+  <Buy dict={dict} />
+</BaseLayout>

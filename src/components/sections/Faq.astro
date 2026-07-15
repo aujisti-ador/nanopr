@@ -1,0 +1,72 @@
+---
+import type { Dict } from '../../i18n/config';
+import Icon from '../Icon.astro';
+interface Props { dict: Dict; }
+const { dict } = Astro.props;
+const f = dict.faq;
+---
+<section class="faq section" id="faq" aria-labelledby="faq-title">
+  <div class="container faq__inner">
+    <div class="faq__head reveal center">
+      <span class="eyebrow">{f.eyebrow}</span>
+      <h2 id="faq-title" class="section-title">{f.title}</h2>
+    </div>
+    <div class="faq__list reveal">
+      {f.items.map((item, i) => (
+        <details class="faq-item" name="faq" open={i === 0}>
+          <summary class="faq-item__q">
+            <span>{item.q}</span>
+            <Icon name="chevron" size={20} class="faq-item__chev" />
+          </summary>
+          <div class="faq-item__a"><p>{item.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { background: var(--steel-050); }
+  .faq__inner { max-width: 780px; margin-inline: auto; }
+  .faq__head { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--steel-200);
+    border-radius: var(--r-md);
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color var(--dur-std) var(--ease), box-shadow var(--dur-std) var(--ease);
+  }
+  .faq-item[open] {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--steel-200));
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-item__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.35rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-h3);
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  :lang(bn) .faq-item__q { font-size: 1.05rem; }
+  .faq-item__q::-webkit-details-marker { display: none; }
+  /* Chevron is an <Icon> child component — reach it with :global() under the scoped summary. */
+  .faq-item__q :global(.faq-item__chev) {
+    flex-shrink: 0;
+    color: var(--accent-600);
+    transition: transform var(--dur-std) var(--ease);
+  }
+  .faq-item[open] .faq-item__q :global(.faq-item__chev) { transform: rotate(180deg); }
+  .faq-item__a {
+    padding: 0 1.35rem 1.25rem;
+    color: var(--steel-600);
+    font-size: var(--fs-body);
+  }
+  .faq-item__a p { max-width: none; }
+</style>

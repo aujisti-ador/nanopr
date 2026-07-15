@@ -1,0 +1,111 @@
+---
+import type { Dict } from '../../i18n/config';
+import Icon from '../Icon.astro';
+import { contact } from '../../data/site';
+interface Props { dict: Dict; }
+const { dict } = Astro.props;
+const b = dict.buy;
+---
+<section class="buy on-dark" id="buy" aria-labelledby="buy-title">
+  <div class="buy__glow" aria-hidden="true"></div>
+  <div class="container buy__inner reveal">
+    <span class="eyebrow">{b.eyebrow}</span>
+    <h2 id="buy-title" class="buy__title">{b.title}</h2>
+    <p class="buy__body">{b.body}</p>
+
+    <div class="buy__ctas">
+      <a href={contact.phoneHref} class="btn btn--primary buy__call">
+        <Icon name="phone" size={18} />{b.ctaPrimary}
+      </a>
+      <a href={contact.retailUrl} class="btn btn--ghost" target="_blank" rel="noopener">
+        {b.ctaRetail}<Icon name="arrow" size={18} />
+      </a>
+    </div>
+
+    <div class="buy__contactline">
+      <span class="buy__phone">
+        <span class="buy__phone-label">{b.phoneLabel}</span>
+        <a href={contact.phoneHref}>{contact.phone}</a>
+      </span>
+      <span class="buy__sep" aria-hidden="true">·</span>
+      <a class="buy__mail" href={contact.emailHref}><Icon name="mail" size={16} />{b.enquire}</a>
+    </div>
+    <p class="buy__note">{b.retailNote}</p>
+  </div>
+</section>
+
+<style>
+  .buy {
+    position: relative;
+    background: radial-gradient(120% 130% at 50% 0%, #14356a 0%, #0c2143 45%, #081427 100%);
+    color: var(--white);
+    text-align: center;
+    padding-block: clamp(4rem, 9vw, 7rem);
+    overflow: hidden;
+  }
+  .buy__glow {
+    position: absolute;
+    left: 50%;
+    top: -10%;
+    transform: translateX(-50%);
+    width: 60vw;
+    max-width: 700px;
+    aspect-ratio: 2 / 1;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
+    filter: blur(24px);
+    pointer-events: none;
+  }
+  .buy__inner { position: relative; max-width: 640px; margin-inline: auto; }
+  .buy .eyebrow { color: var(--accent); }
+  .buy__title {
+    font-size: var(--fs-h1);
+    color: var(--white);
+    margin-inline: auto;
+    max-width: 18ch;
+  }
+  .buy__body {
+    margin: 1rem auto 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: var(--fs-lead);
+  }
+  .buy__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .buy__contactline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 2rem;
+    font-size: var(--fs-sm);
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .buy__phone { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+  .buy__phone-label {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--steel-400);
+  }
+  :lang(bn) .buy__phone-label { letter-spacing: 0.03em; }
+  .buy__phone a { font-weight: 700; font-size: var(--fs-body); color: var(--white); }
+  .buy__phone a:hover, .buy__mail:hover { color: var(--accent); }
+  .buy__sep { color: rgba(255, 255, 255, 0.3); }
+  .buy__mail { display: inline-flex; align-items: center; gap: 0.4rem; color: rgba(255, 255, 255, 0.8); }
+  .buy__note {
+    margin: 1rem auto 0;
+    font-size: var(--fs-xs);
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+  }
+  @media (max-width: 480px) {
+    .buy__contactline { flex-direction: column; gap: 0.5rem; }
+    .buy__sep { display: none; }
+    .buy__phone { align-items: center; }
+  }
+</style>

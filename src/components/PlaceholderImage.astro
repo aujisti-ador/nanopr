@@ -1,0 +1,113 @@
+---
+/**
+ * Labeled placeholder for image slots awaiting real photography.
+ * Renders a tasteful framed box with the required ratio, a note and dimensions,
+ * so the layout is production-accurate and the slot is self-documenting.
+ * Replace with Astro's <Image> when the asset lands (see IMAGES.md).
+ */
+interface Props {
+  ratio?: string; // e.g. "4 / 3", "9 / 16"
+  label: string; // what should go here
+  dims?: string; // recommended pixel size
+  tone?: 'light' | 'dark';
+  icon?: string;
+  class?: string;
+}
+import Icon from './Icon.astro';
+const {
+  ratio = '4 / 3',
+  label,
+  dims = '',
+  tone = 'light',
+  icon = 'spark',
+  class: className = '',
+} = Astro.props;
+---
+<div class={`ph ph--${tone} ${className}`} style={`aspect-ratio:${ratio}`} data-placeholder>
+  <div class="ph__inner">
+    <Icon name={icon} size={26} class="ph__icon" />
+    <span class="ph__label">{label}</span>
+    {dims && <span class="ph__dims">{dims}</span>}
+    <span class="ph__tag">Image placeholder</span>
+  </div>
+</div>
+
+<style>
+  .ph {
+    width: 100%;
+    border-radius: var(--r-lg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    border: 1.5px dashed var(--steel-200);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 14px,
+        rgba(0, 194, 199, 0.04) 14px,
+        rgba(0, 194, 199, 0.04) 28px
+      ),
+      var(--steel-050);
+  }
+  .ph--dark {
+    border-color: rgba(255, 255, 255, 0.14);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 14px,
+        rgba(0, 194, 199, 0.07) 14px,
+        rgba(0, 194, 199, 0.07) 28px
+      ),
+      var(--navy);
+  }
+  .ph__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    text-align: center;
+    padding: 1.5rem;
+    max-width: 90%;
+  }
+  .ph__icon {
+    color: var(--accent-600);
+    margin-bottom: 0.25rem;
+  }
+  .ph--dark .ph__icon {
+    color: var(--accent);
+  }
+  .ph__label {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    color: var(--slate-800);
+    line-height: 1.4;
+  }
+  .ph--dark .ph__label {
+    color: var(--white);
+  }
+  .ph__dims {
+    font-size: var(--fs-xs);
+    color: var(--steel-600);
+    font-variant-numeric: tabular-nums;
+  }
+  .ph--dark .ph__dims {
+    color: var(--steel-400);
+  }
+  .ph__tag {
+    margin-top: 0.4rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-600);
+    border: 1px solid currentColor;
+    border-radius: var(--r-pill);
+    padding: 0.15rem 0.6rem;
+    opacity: 0.8;
+  }
+  .ph--dark .ph__tag {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,133 @@
+---
+import '../styles/global.css';
+import type { Dict, Locale } from '../i18n/config';
+import { localeMeta } from '../i18n/config';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  dict: Dict;
+  locale: Locale;
+}
+const { dict, locale } = Astro.props;
+const meta = localeMeta[locale];
+
+// Preload only the fonts needed for the current locale (keeps LCP fast).
+const preloadFonts =
+  locale === 'bn'
+    ? ['/fonts/noto-bengali-700.woff2', '/fonts/noto-bengali-400.woff2']
+    : ['/fonts/sora-700.woff2', '/fonts/inter-400.woff2'];
+---
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {preloadFonts.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    <Seo dict={dict} locale={locale} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{dict.nav.skip}</a>
+    <Header dict={dict} locale={locale} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer dict={dict} locale={locale} />
+
+    <script>
+      // --- Sticky header state ---
+      const header = document.querySelector('[data-header]');
+      const onScroll = () => {
+        if (!header) return;
+        if (window.scrollY > 8) header.setAttribute('data-scrolled', '');
+        else header.removeAttribute('data-scrolled');
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // --- Mobile menu ---
+      const toggle = document.querySelector('[data-nav-toggle]');
+      const menu = document.querySelector('[data-mobile-menu]');
+      const setMenu = (open: boolean) => {
+        if (!menu || !toggle || !header) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) {
+          menu.setAttribute('data-open', '');
+          menu.removeAttribute('hidden');
+          header.setAttribute('data-menu-open', '');
+        } else {
+          menu.removeAttribute('data-open');
+          menu.setAttribute('hidden', '');
+          header.removeAttribute('data-menu-open');
+        }
+      };
+      toggle?.addEventListener('click', () => {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      document.querySelectorAll('[data-close-menu]').forEach((el) =>
+        el.addEventListener('click', () => setMenu(false)),
+      );
+
+      // --- Scroll reveal ---
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reveals = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                (e.target as HTMLElement).classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      }
+
+      // --- Count-up for the metric hero stat ---
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      const runCount = (el: HTMLElement) => {
+        const target = parseInt(el.dataset.count || '0', 10);
+        const isBn = el.dataset.bn === '1';
+        const toBn = (s: string) => s.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]);
+        if (reduce) {
+          el.textContent = isBn ? toBn(String(target)) : String(target);
+          return;
+        }
+        const dur = 1100;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min((now - start) / dur, 1);
+          const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = isBn ? toBn(String(val)) : String(val);
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      if (counters.length) {
+        const co = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                runCount(e.target as HTMLElement);
+                co.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.5 },
+        );
+        counters.forEach((el) => co.observe(el));
+      }
+    </script>
+  </body>
+</html>

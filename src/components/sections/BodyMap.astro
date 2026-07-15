@@ -1,0 +1,80 @@
+---
+import type { Dict } from '../../i18n/config';
+import Icon from '../Icon.astro';
+import PlaceholderImage from '../PlaceholderImage.astro';
+interface Props { dict: Dict; }
+const { dict } = Astro.props;
+const b = dict.bodyMap;
+---
+<section class="bodymap on-dark" aria-labelledby="bodymap-title">
+  <div class="container bodymap__grid">
+    <div class="bodymap__media reveal">
+      <PlaceholderImage
+        ratio="4 / 5"
+        tone="dark"
+        icon="physique"
+        label={b.imageAlt}
+        dims="Recommended 900×1125px · app body-map or 3D render"
+      />
+    </div>
+    <div class="bodymap__copy reveal">
+      <span class="eyebrow">{b.eyebrow}</span>
+      <h2 id="bodymap-title" class="section-title">{b.title}</h2>
+      <p class="section-intro">{b.body}</p>
+      <ul class="bodymap__points">
+        {b.points.map((p) => (
+          <li><span class="bodymap__tick"><Icon name="check" size={15} /></span>{p}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bodymap {
+    background: radial-gradient(120% 120% at 15% 0%, #123163 0%, #0c2143 45%, #081427 100%);
+    color: var(--white);
+    padding-block: var(--section-y);
+  }
+  .bodymap__grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .bodymap__media {
+    max-width: 380px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .section-title, .bodymap__copy .section-intro { color: var(--white); }
+  .bodymap__copy .section-intro { color: rgba(255,255,255,0.74); }
+  .bodymap__copy .eyebrow { color: var(--accent); }
+  .bodymap__points {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 1.75rem;
+  }
+  .bodymap__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: var(--fs-body);
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .bodymap__tick {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: var(--r-pill);
+    background: rgba(0, 194, 199, 0.16);
+    color: var(--accent);
+  }
+  @media (max-width: 820px) {
+    .bodymap__grid { grid-template-columns: 1fr; }
+    .bodymap__media { order: 1; max-width: 320px; }
+  }
+</style>

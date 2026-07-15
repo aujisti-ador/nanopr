@@ -1,0 +1,97 @@
+---
+/**
+ * Signature product illustration — a top-down render of the NPSWS 002:
+ * navy tempered-glass platform, four brushed-steel electrodes, backlit readout.
+ * Vector so it's razor-sharp at any size and adds ~0 kb over a photo.
+ * Swap for real product photography via the hero image slot when available.
+ */
+interface Props {
+  readout?: string;
+  unit?: string;
+  class?: string;
+}
+const { readout = '72.0', unit = 'kg', class: className = '' } = Astro.props;
+const uid = 'sc' + Math.random().toString(36).slice(2, 8);
+---
+<svg
+  class={`scale-svg ${className}`}
+  viewBox="0 0 420 470"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={`glass-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16305c" />
+      <stop offset="0.5" stop-color="#0d2044" />
+      <stop offset="1" stop-color="#081a36" />
+    </linearGradient>
+    <linearGradient id={`steel-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f6" />
+      <stop offset="0.5" stop-color="#c3ccd6" />
+      <stop offset="1" stop-color="#9aa6b3" />
+    </linearGradient>
+    <linearGradient id={`lcd-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8f4f5" />
+      <stop offset="1" stop-color="#a7dfe2" />
+    </linearGradient>
+    <radialGradient id={`sheen-${uid}`} cx="0.3" cy="0.15" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <filter id={`soft-${uid}`} x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#04102a" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- platform -->
+  <g filter={`url(#soft-${uid})`}>
+    <rect x="40" y="30" width="340" height="410" rx="44" fill={`url(#glass-${uid})`} />
+    <rect x="40" y="30" width="340" height="410" rx="44" fill={`url(#sheen-${uid})`} />
+    <rect x="49" y="39" width="322" height="392" rx="37" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5" />
+  </g>
+
+  <!-- electrodes -->
+  <g>
+    <rect x="70" y="70" width="112" height="120" rx="30" fill={`url(#steel-${uid})`} />
+    <rect x="238" y="70" width="112" height="120" rx="30" fill={`url(#steel-${uid})`} />
+    <rect x="70" y="300" width="112" height="120" rx="30" fill={`url(#steel-${uid})`} />
+    <rect x="238" y="300" width="112" height="120" rx="30" fill={`url(#steel-${uid})`} />
+  </g>
+
+  <!-- LCD readout -->
+  <g>
+    <rect x="150" y="120" width="120" height="70" rx="12" fill={`url(#lcd-${uid})`} />
+    <rect x="150" y="120" width="120" height="70" rx="12" fill="none" stroke="#0a1c3a" stroke-opacity="0.25" stroke-width="1.5" />
+    <text x="200" y="168" text-anchor="middle" font-family="'Sora', sans-serif" font-weight="700" font-size="40" fill="#0a2440" letter-spacing="1">{readout}</text>
+    <text x="252" y="182" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="600" font-size="13" fill="#0a2440">{unit}</text>
+  </g>
+
+  <!-- icon dots row (represents the on-glass metric icons) -->
+  <g fill="none" stroke="#7fb7d6" stroke-opacity="0.55" stroke-width="2">
+    <circle cx="172" cy="226" r="9" />
+    <circle cx="200" cy="226" r="9" />
+    <circle cx="228" cy="226" r="9" />
+    <circle cx="186" cy="252" r="9" />
+    <circle cx="214" cy="252" r="9" />
+  </g>
+
+  <!-- BIA wave -->
+  <path d="M158 288 h22 l6 -14 8 26 6 -14 h22" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- sync glyph -->
+  <g transform="translate(200 358)" stroke="#8fd6d8" stroke-opacity="0.7" stroke-width="2" fill="none">
+    <path d="M-8 2 a8 8 0 0 1 16 0" />
+    <path d="M-4 6 a4 4 0 0 1 8 0" />
+    <circle cx="0" cy="11" r="1.4" fill="#8fd6d8" stroke="none" />
+  </g>
+</svg>
+
+<style>
+  .scale-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 60px var(--accent-glow));
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import type { Dict } from '../../i18n/config';
+interface Props { dict: Dict; }
+const { dict } = Astro.props;
+const r = dict.reframe;
+---
+<section class="reframe section--tight">
+  <div class="container reframe__inner reveal">
+    <span class="eyebrow">{r.eyebrow}</span>
+    <h2 class="reframe__title">{r.title}</h2>
+    <p class="reframe__body">{r.body}</p>
+  </div>
+</section>
+
+<style>
+  .reframe {
+    background: var(--white);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+  .reframe__inner {
+    max-width: 60ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .reframe__title {
+    font-size: var(--fs-h1);
+    margin-inline: auto;
+    max-width: 20ch;
+    background: linear-gradient(120deg, var(--ink), var(--navy-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .reframe__body {
+    margin: 1.25rem auto 0;
+    font-size: var(--fs-lead);
+    color: var(--steel-600);
+  }
+</style>

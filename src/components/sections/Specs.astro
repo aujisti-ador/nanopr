@@ -1,0 +1,67 @@
+---
+import type { Dict } from '../../i18n/config';
+import ScaleIllustration from '../ScaleIllustration.astro';
+interface Props { dict: Dict; }
+const { dict } = Astro.props;
+const s = dict.specs;
+---
+<section class="specs section" id="specs" aria-labelledby="specs-title">
+  <div class="container specs__grid">
+    <div class="specs__aside reveal">
+      <span class="eyebrow">{s.eyebrow}</span>
+      <h2 id="specs-title" class="section-title">{s.title}</h2>
+      <div class="specs__viz" aria-hidden="true">
+        <ScaleIllustration readout={dict.hero.readout} unit={dict.hero.readoutUnit} />
+      </div>
+    </div>
+    <dl class="specs__table reveal">
+      {s.rows.map((row) => (
+        <div class="spec-row">
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .specs { background: var(--steel-050); }
+  .specs__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .specs__aside { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .specs__viz {
+    max-width: 260px;
+    margin-top: 2rem;
+  }
+  .specs__table {
+    background: var(--white);
+    border: 1px solid var(--steel-200);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 1rem;
+    padding: 0.95rem 1.4rem;
+    border-bottom: 1px solid var(--steel-100);
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row:nth-child(odd) { background: color-mix(in srgb, var(--steel-050) 55%, transparent); }
+  .spec-row dt { color: var(--steel-600); font-size: var(--fs-sm); }
+  .spec-row dd { color: var(--slate-800); font-weight: 600; font-size: var(--fs-sm); }
+  @media (max-width: 820px) {
+    .specs__grid { grid-template-columns: 1fr; }
+    .specs__aside { position: static; }
+    .specs__viz { display: none; }
+  }
+  @media (max-width: 440px) {
+    .spec-row { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+</style>

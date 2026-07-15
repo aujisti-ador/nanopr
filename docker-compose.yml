@@ -1,0 +1,35 @@
+# Nano Processor smart-scale site.
+#
+#   Production (build static site + serve via nginx):
+#     docker compose up -d --build            → http://localhost:8080
+#
+#   Development (hot-reload Astro dev server):
+#     docker compose --profile dev up dev      → http://localhost:4321
+
+services:
+  # --- Production: static build served by nginx ---
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nanoprocessor-smartscale:latest
+    container_name: nanoprocessor-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # --- Development: hot-reloading dev server (opt-in via the `dev` profile) ---
+  dev:
+    image: node:20-alpine
+    container_name: nanoprocessor-dev
+    profiles: ["dev"]
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "4321:4321"
+    volumes:
+      - ./:/app
+      # Keep the container's own node_modules (avoids host/native-binary clashes, e.g. sharp).
+      - /app/node_modules
+    environment:
+      - ASTRO_TELEMETRY_DISABLED=1

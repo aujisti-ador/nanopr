@@ -1,0 +1,237 @@
+---
+import type { Dict, Locale } from '../i18n/config';
+import { LOCALES, localeMeta, localeHome } from '../i18n/config';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { contact, internationalOffices, socials } from '../data/site';
+
+interface Props {
+  dict: Dict;
+  locale: Locale;
+}
+const { dict, locale } = Astro.props;
+const f = dict.footer;
+const n = dict.nav;
+const year = 2026;
+
+const quickLinks = [
+  { href: '#metrics', label: n.features },
+  { href: '#how', label: n.how },
+  { href: '#app', label: n.app },
+  { href: '#specs', label: n.specs },
+  { href: '#faq', label: n.faq },
+];
+const activeSocials = socials.filter((s) => s.href);
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo tone="light" href={localeHome(locale)} tagline={n.brandTagline} />
+      <p class="site-footer__tagline">{f.tagline}</p>
+      {activeSocials.length > 0 && (
+        <div class="site-footer__socials">
+          {activeSocials.map((s) => (
+            <a href={s.href} class="site-footer__social" aria-label={s.label} rel="noopener" target="_blank">
+              <Icon name={s.icon} size={20} />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <nav class="site-footer__col" aria-label={f.quickLinks}>
+      <h2 class="site-footer__heading">{f.quickLinks}</h2>
+      <ul>
+        {quickLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">{f.contactTitle}</h2>
+      <ul class="site-footer__contact">
+        <li><Icon name="location" size={16} /><span>{contact.addressBD}</span></li>
+        <li><Icon name="phone" size={16} /><a href={contact.phoneHref}>{contact.phone}</a></li>
+        <li><Icon name="mail" size={16} /><a href={contact.emailHref}>{contact.email}</a></li>
+        <li><Icon name="clock" size={16} /><span>{f.hours}</span></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">{f.internationalTitle}</h2>
+      <ul class="site-footer__intl">
+        {internationalOffices.map((o) => (
+          <li>
+            <strong>{o.name}</strong>
+            <span>{o.address}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__legalrow">
+    <ul class="site-footer__legal">
+      <li><a href="#" aria-disabled="true">{f.legal.privacy}</a></li>
+      <li><a href="#" aria-disabled="true">{f.legal.terms}</a></li>
+      <li><a href="#" aria-disabled="true">{f.legal.warranty}</a></li>
+      <li class="site-footer__legalnote">{f.legalNote}</li>
+    </ul>
+    <div class="lang-switch lang-switch--footer" role="group" aria-label={n.langLabel}>
+      {LOCALES.map((l) => (
+        <a href={localeHome(l)} class:list={['lang-switch__opt', { 'is-active': l === locale }]}>{localeMeta[l].nativeLabel}</a>
+      ))}
+    </div>
+  </div>
+
+  <div class="container site-footer__base">
+    <p class="site-footer__disclaimer">{f.disclaimer}</p>
+    <p class="site-footer__copy">© {year} {f.companyName} {f.rights}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.72);
+    padding-top: clamp(3rem, 7vw, 5rem);
+    font-size: var(--fs-sm);
+  }
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.4fr 1.4fr;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .site-footer__tagline {
+    margin-top: 1rem;
+    max-width: 32ch;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .site-footer__socials {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  .site-footer__social {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--r-pill);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    transition: all var(--dur-std) var(--ease);
+  }
+  .site-footer__social:hover {
+    background: var(--accent);
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+  .site-footer__heading {
+    font-size: var(--fs-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+  :lang(bn) .site-footer__heading {
+    letter-spacing: 0.04em;
+  }
+  .site-footer__col a:hover {
+    color: var(--accent);
+  }
+  .site-footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .site-footer__contact li,
+  .site-footer__intl li {
+    display: flex;
+    gap: 0.55rem;
+  }
+  .site-footer__contact :global(svg) {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--accent);
+  }
+  .site-footer__intl li {
+    flex-direction: column;
+    gap: 0.15rem;
+    line-height: 1.45;
+  }
+  .site-footer__intl strong {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+  }
+  .site-footer__intl span {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: var(--fs-xs);
+  }
+  .site-footer__legalrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 1rem;
+  }
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .site-footer__legal a {
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .site-footer__legal a[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .site-footer__legal a:hover {
+    color: var(--accent);
+  }
+  .site-footer__legalnote {
+    font-size: var(--fs-xs);
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+  }
+  .lang-switch--footer .lang-switch__opt {
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .lang-switch--footer .lang-switch__opt.is-active {
+    background: var(--white);
+    color: var(--ink);
+  }
+  .site-footer__base {
+    padding-block: 1.5rem 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .site-footer__disclaimer {
+    font-size: var(--fs-xs);
+    color: rgba(255, 255, 255, 0.45);
+    max-width: 90ch;
+    margin-bottom: 0.75rem;
+  }
+  .site-footer__copy {
+    font-size: var(--fs-xs);
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  @media (max-width: 860px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

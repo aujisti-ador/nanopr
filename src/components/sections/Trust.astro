@@ -1,0 +1,115 @@
+---
+import type { Dict } from '../../i18n/config';
+interface Props { dict: Dict; }
+const { dict } = Astro.props;
+const t = dict.trust;
+---
+<section class="trust section" aria-labelledby="trust-title">
+  <div class="container">
+    <div class="trust__head reveal center">
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h2 id="trust-title" class="section-title">{t.title}</h2>
+      <p class="section-intro">{t.intro}</p>
+    </div>
+
+    <ul class="trust__stats">
+      {t.points.map((p, i) => (
+        <li class="trust-stat reveal" style={`transition-delay:${i * 70}ms`}>
+          <span class="trust-stat__num">{p.stat}</span>
+          <span class="trust-stat__label">{p.label}</span>
+          <span class="trust-stat__desc">{p.desc}</span>
+        </li>
+      ))}
+    </ul>
+
+    <p class="trust__materials reveal">{t.materials}</p>
+
+    <div class="trust__marks reveal">
+      <span class="trust__marks-label">{t.marksLabel}</span>
+      <ul>
+        {t.marks.map((mk) => <li>{mk}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust { background: var(--white); }
+  .trust__head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .trust__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+  }
+  .trust-stat {
+    text-align: center;
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--r-lg);
+    background: linear-gradient(180deg, var(--steel-050), var(--white));
+    border: 1px solid var(--steel-200);
+  }
+  .trust-stat__num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--ink);
+    line-height: 1;
+  }
+  .trust-stat__label {
+    display: block;
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-600);
+    font-weight: 600;
+    margin: 0.5rem 0 0.5rem;
+  }
+  :lang(bn) .trust-stat__label { letter-spacing: 0.03em; }
+  .trust-stat__desc { font-size: var(--fs-sm); color: var(--steel-600); }
+  .trust__materials {
+    text-align: center;
+    max-width: 70ch;
+    margin: 2.25rem auto 0;
+    color: var(--steel-600);
+    font-size: var(--fs-sm);
+  }
+  .trust__marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--steel-100);
+  }
+  .trust__marks-label {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--steel-400);
+    width: 100%;
+    text-align: center;
+  }
+  :lang(bn) .trust__marks-label { letter-spacing: 0.03em; }
+  .trust__marks ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .trust__marks li {
+    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    letter-spacing: 0.04em;
+    color: var(--steel-600);
+    padding: 0.4rem 0.9rem;
+    border: 1.5px solid var(--steel-200);
+    border-radius: var(--r-sm);
+  }
+  @media (max-width: 720px) {
+    .trust__stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
