@@ -1,7 +1,6 @@
 ---
 import type { Dict, Locale } from '../i18n/config';
 import { LOCALES, localeMeta, localeHome } from '../i18n/config';
-import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { contact, socials } from '../data/site';
 
@@ -26,7 +25,9 @@ const activeSocials = socials.filter((s) => s.href);
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      <Logo tone="light" href={localeHome(locale)} tagline={n.brandTagline} />
+      <a href={localeHome(locale)} class="site-footer__seal" aria-label="Nano Processor home">
+        <img src="/images/footer-seal.png" alt="Nano Processor official seal" loading="lazy" decoding="async" />
+      </a>
       <p class="site-footer__tagline">{f.tagline}</p>
       {activeSocials.length > 0 && (
         <div class="site-footer__socials">
@@ -55,14 +56,24 @@ const activeSocials = socials.filter((s) => s.href);
         <li><Icon name="clock" size={16} /><span>{f.hours}</span></li>
       </ul>
     </address>
+
+    <div class="site-footer__col site-footer__intl">
+      <h2 class="site-footer__heading">{f.originTitle}</h2>
+      <ul>
+        <li>
+          <strong>{f.origin.company}</strong>
+          <span>{f.origin.facility}</span>
+          <span>{f.origin.address}</span>
+        </li>
+      </ul>
+    </div>
   </div>
 
   <div class="container site-footer__legalrow">
     <ul class="site-footer__legal">
-      <li><a href="#" aria-disabled="true">{f.legal.privacy}</a></li>
-      <li><a href="#" aria-disabled="true">{f.legal.terms}</a></li>
-      <li><a href="#" aria-disabled="true">{f.legal.warranty}</a></li>
-      <li class="site-footer__legalnote">{f.legalNote}</li>
+      <li><a href="/privacy">{f.legal.privacy}</a></li>
+      <li><a href="/terms">{f.legal.terms}</a></li>
+      <li><a href="/warranty">{f.legal.warranty}</a></li>
     </ul>
     <div class="lang-switch lang-switch--footer" role="group" aria-label={n.langLabel}>
       {LOCALES.map((l) => (
@@ -86,15 +97,28 @@ const activeSocials = socials.filter((s) => s.href);
   }
   .site-footer__grid {
     display: grid;
-    grid-template-columns: 1.8fr 1fr 1.7fr;
+    grid-template-columns: 1.7fr 0.9fr 1.4fr 1.5fr;
     gap: 2.5rem;
     padding-bottom: 2.5rem;
   }
   .site-footer__col {
     font-style: normal;
   }
+  .site-footer__seal {
+    display: inline-block;
+    transition: transform var(--dur-std) var(--ease);
+  }
+  .site-footer__seal img {
+    height: 116px;
+    width: auto;
+    aspect-ratio: 319 / 320;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+  }
+  .site-footer__seal:hover {
+    transform: translateY(-2px) rotate(-2deg);
+  }
   .site-footer__tagline {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
     max-width: 32ch;
     color: rgba(255, 255, 255, 0.6);
   }
@@ -178,19 +202,11 @@ const activeSocials = socials.filter((s) => s.href);
     gap: 1.25rem;
   }
   .site-footer__legal a {
-    color: rgba(255, 255, 255, 0.7);
-  }
-  .site-footer__legal a[aria-disabled='true'] {
-    opacity: 0.55;
-    cursor: not-allowed;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color var(--dur-std) var(--ease);
   }
   .site-footer__legal a:hover {
-    color: var(--accent);
-  }
-  .site-footer__legalnote {
-    font-size: var(--fs-xs);
-    color: rgba(255, 255, 255, 0.4);
-    font-style: italic;
+    color: var(--white);
   }
   .lang-switch--footer .lang-switch__opt {
     color: rgba(255, 255, 255, 0.7);

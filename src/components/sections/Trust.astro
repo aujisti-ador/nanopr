@@ -1,115 +1,180 @@
 ---
 import type { Dict } from '../../i18n/config';
+import Icon from '../Icon.astro';
 interface Props { dict: Dict; }
 const { dict } = Astro.props;
 const t = dict.trust;
+
+// Bento emphasis: glass is the hero tile, the internal-parts card runs wide.
+const cardClass = ['bento-hero', '', '', '', 'bento-wide'];
+
+/* Certification marks — monochrome inline vectors (currentColor). Universal, not localized. */
+const certs: Record<string, string> = {
+  CE: '<svg viewBox="0 0 50 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 4a9.5 9.5 0 1 0 0 18"/><path d="M45 4a9.5 9.5 0 1 0 0 18"/><path d="M31 13h9"/></svg>',
+  UKCA: '<svg viewBox="0 0 58 26"><text x="29" y="19" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="15" letter-spacing="0.4" fill="currentColor">UKCA</text></svg>',
+  FCC: '<svg viewBox="0 0 44 26"><text x="22" y="19" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="15" letter-spacing="0.4" fill="currentColor">FCC</text></svg>',
+  RoHS: '<svg viewBox="0 0 52 26"><text x="26" y="19" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="15" letter-spacing="0.2" fill="currentColor">RoHS</text></svg>',
+  FDA: '<svg viewBox="0 0 44 26"><text x="22" y="19" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="15" letter-spacing="0.4" fill="currentColor">FDA</text></svg>',
+  WEEE: '<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h14"/><path d="M10 6.5l1-1.5h4l1 1.5"/><path d="M7.6 9l1 11.4a1.6 1.6 0 0 0 1.6 1.5h5.6a1.6 1.6 0 0 0 1.6-1.5L18.4 9"/><path d="M6.6 24h12.8"/><path d="M4.5 4.5l17 15"/></svg>',
+};
 ---
-<section class="trust section" aria-labelledby="trust-title">
+<section class="hardware section" aria-labelledby="hardware-title">
   <div class="container">
-    <div class="trust__head reveal center">
-      <span class="eyebrow">{t.eyebrow}</span>
-      <h2 id="trust-title" class="section-title">{t.title}</h2>
-      <p class="section-intro">{t.intro}</p>
+    <div class="hardware__head reveal center">
+      <span class="eyebrow">{t.kicker}</span>
+      <h2 id="hardware-title" class="hardware__title">{t.title}</h2>
+      <p class="hardware__intro">{t.intro}</p>
     </div>
 
-    <ul class="trust__stats">
-      {t.points.map((p, i) => (
-        <li class="trust-stat reveal" style={`transition-delay:${i * 70}ms`}>
-          <span class="trust-stat__num">{p.stat}</span>
-          <span class="trust-stat__label">{p.label}</span>
-          <span class="trust-stat__desc">{p.desc}</span>
-        </li>
+    <div class="bento">
+      {t.cards.map((card, i) => (
+        <article class={`bento-card ${cardClass[i]} reveal`} style={`transition-delay:${i * 60}ms`}>
+          <span class="bento-card__icon"><Icon name={card.icon} size={24} /></span>
+          <div class="bento-card__text">
+            <h3 class="bento-card__title">{card.title}</h3>
+            <p class="bento-card__body">{card.body}</p>
+          </div>
+        </article>
       ))}
-    </ul>
+    </div>
 
-    <p class="trust__materials reveal">{t.materials}</p>
-
-    <div class="trust__marks reveal">
-      <span class="trust__marks-label">{t.marksLabel}</span>
-      <ul>
-        {t.marks.map((mk) => <li>{mk}</li>)}
+    <div class="certs reveal">
+      <span class="certs__label">{t.marksLabel}</span>
+      <ul class="certs__row">
+        {t.marks.map((mk) => (
+          <li class="certs__mark" aria-label={mk} title={mk}>
+            <Fragment set:html={certs[mk] ?? ''} />
+          </li>
+        ))}
       </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .trust { background: var(--white); }
-  .trust__head { margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .trust__stats {
+  .hardware { background: var(--surface); }
+  .hardware__head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .hardware__title {
+    font-size: clamp(2.1rem, 4.5vw, 3rem);
+    color: var(--fig-ink);
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+    margin-inline: auto;
+  }
+  :lang(bn) .hardware__title { letter-spacing: normal; }
+  .hardware__intro {
+    margin: 1.1rem auto 0;
+    max-width: 56ch;
+    color: var(--fig-label);
+    font-size: var(--fs-lead);
+  }
+
+  .bento {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: clamp(0.75rem, 2vw, 1.25rem);
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(190px, auto);
+    gap: 1.25rem;
   }
-  .trust-stat {
-    text-align: center;
-    padding: 1.75rem 1.25rem;
+  .bento-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: var(--white);
     border-radius: var(--r-lg);
-    background: linear-gradient(180deg, var(--steel-050), var(--white));
-    border: 1px solid var(--steel-200);
+    padding: 2rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur-std) var(--ease), box-shadow var(--dur-std) var(--ease),
+      opacity var(--dur-enter) var(--ease);
   }
-  .trust-stat__num {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    color: var(--ink);
-    line-height: 1;
+  .bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(8, 20, 39, 0.08);
   }
-  .trust-stat__label {
+  .bento-hero {
+    grid-column: span 2;
+    grid-row: span 2;
+    padding: 2.5rem;
+  }
+  .bento-wide { grid-column: span 2; }
+
+  .bento-card__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: var(--r-md);
+    color: var(--accent-600);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .bento-hero .bento-card__icon {
+    width: 60px;
+    height: 60px;
+  }
+  .bento-card__title {
+    font-size: var(--fs-h3);
+    color: var(--fig-ink);
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  :lang(bn) .bento-card__title { letter-spacing: normal; }
+  .bento-hero .bento-card__title { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .bento-card__body {
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--fig-label);
+  }
+  .bento-hero .bento-card__body { font-size: var(--fs-body); max-width: 42ch; }
+
+  /* Certifications */
+  .certs {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-top: clamp(2rem, 4vw, 2.75rem);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    text-align: center;
+  }
+  .certs__label {
     display: block;
     font-size: var(--fs-xs);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--accent-600);
+    letter-spacing: 0.14em;
+    color: var(--fig-label);
     font-weight: 600;
-    margin: 0.5rem 0 0.5rem;
+    margin-bottom: 1.5rem;
   }
-  :lang(bn) .trust-stat__label { letter-spacing: 0.03em; }
-  .trust-stat__desc { font-size: var(--fs-sm); color: var(--steel-600); }
-  .trust__materials {
-    text-align: center;
-    max-width: 70ch;
-    margin: 2.25rem auto 0;
-    color: var(--steel-600);
-    font-size: var(--fs-sm);
-  }
-  .trust__marks {
+  :lang(bn) .certs__label { letter-spacing: 0.05em; text-transform: none; }
+  .certs__row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--steel-100);
+    gap: clamp(1.5rem, 4vw, 3rem);
   }
-  .trust__marks-label {
-    font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+  .certs__mark {
     color: var(--steel-400);
-    width: 100%;
-    text-align: center;
+    transition: color var(--dur-std) var(--ease), transform var(--dur-std) var(--ease);
   }
-  :lang(bn) .trust__marks-label { letter-spacing: 0.03em; }
-  .trust__marks ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem;
+  .certs__mark:hover {
+    color: var(--fig-ink);
+    transform: translateY(-2px);
   }
-  .trust__marks li {
-    font-weight: 700;
-    font-family: var(--font-display);
-    font-size: var(--fs-sm);
-    letter-spacing: 0.04em;
-    color: var(--steel-600);
-    padding: 0.4rem 0.9rem;
-    border: 1.5px solid var(--steel-200);
-    border-radius: var(--r-sm);
+  .certs__mark :global(svg) {
+    height: 26px;
+    width: auto;
+    display: block;
   }
-  @media (max-width: 720px) {
-    .trust__stats { grid-template-columns: repeat(2, 1fr); }
+
+  @media (max-width: 860px) {
+    .bento {
+      grid-template-columns: 1fr;
+      grid-auto-rows: auto;
+    }
+    .bento-hero, .bento-wide {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    .bento-card { min-height: 0; }
   }
 </style>

@@ -3,13 +3,12 @@ import type { Dict } from '../../i18n/config';
 interface Props { dict: Dict; }
 const { dict } = Astro.props;
 const s = dict.stats;
-const accents = ['var(--warm)', 'var(--accent)', 'var(--electric)', 'var(--warm)'];
 ---
 <section class="statband" aria-label="Key figures">
   <div class="container">
     <ul class="statband__row">
       {s.items.map((it, i) => (
-        <li class="statband__item reveal" style={`--c:${accents[i]};transition-delay:${i * 70}ms`}>
+        <li class="statband__item reveal" style={`transition-delay:${i * 70}ms`}>
           <span class="statband__value">{it.value}</span>
           <span class="statband__label">{it.label}</span>
         </li>
@@ -21,64 +20,59 @@ const accents = ['var(--warm)', 'var(--accent)', 'var(--electric)', 'var(--warm)
 <style>
   .statband {
     background: var(--white);
-    padding-block: clamp(1.5rem, 4vw, 2.75rem);
+    padding-block: clamp(2rem, 5vw, 3.5rem);
   }
   .statband__row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-    background: linear-gradient(180deg, var(--steel-050), var(--white));
-    border: 1px solid var(--steel-200);
+    background: var(--surface);
     border-radius: var(--r-xl);
-    padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 2vw, 1.5rem);
-    box-shadow: var(--shadow-md);
+    padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 1.75rem);
   }
   .statband__item {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.35rem;
+    gap: 0.6rem;
     position: relative;
-  }
-  .statband__item::before {
-    content: '';
-    width: 30px;
-    height: 3px;
-    border-radius: 2px;
-    background: var(--c);
-    margin-bottom: 0.5rem;
   }
   .statband__item:not(:last-child)::after {
     content: '';
     position: absolute;
-    right: calc(-0.5rem - 1px);
+    right: calc(-0.5rem - 0.5px);
     top: 50%;
     transform: translateY(-50%);
-    height: 60%;
+    height: 54%;
     width: 1px;
-    background: var(--steel-200);
+    background: rgba(0, 0, 0, 0.08);
   }
   .statband__value {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    font-size: clamp(2.4rem, 5.5vw, 3.75rem);
     line-height: 1;
-    color: var(--ink);
+    color: var(--fig-ink);
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
+  :lang(bn) .statband__value { letter-spacing: normal; }
   .statband__label {
-    font-size: var(--fs-sm);
-    color: var(--steel-600);
-    font-weight: 500;
-    max-width: 16ch;
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--fig-label);
+    font-weight: 600;
+    max-width: 18ch;
   }
+  :lang(bn) .statband__label { letter-spacing: 0.05em; }
   @media (max-width: 720px) {
-    .statband__row { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; }
+    .statband__row { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
     .statband__item:nth-child(2)::after { display: none; }
   }
   @media (max-width: 380px) {
-    .statband__row { grid-template-columns: 1fr; }
+    .statband__row { grid-template-columns: 1fr; gap: 1.75rem; }
     .statband__item::after { display: none !important; }
   }
 </style>

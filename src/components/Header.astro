@@ -21,7 +21,7 @@ const links = [
 ---
 <header class="site-header" data-header>
   <div class="container site-header__bar">
-    <Logo tone="light" href={localeHome(locale)} tagline={n.brandTagline} class="site-header__logo" />
+    <Logo tone="dark" href={localeHome(locale)} tagline={n.brandTagline} class="site-header__logo" />
 
     <nav class="site-nav" aria-label="Primary">
       <ul class="site-nav__list">
@@ -73,16 +73,17 @@ const links = [
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 100;
-    background: rgba(8, 20, 39, 0.85);
-    backdrop-filter: saturate(160%) blur(14px);
-    -webkit-backdrop-filter: saturate(160%) blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--white);
-    transition: background var(--dur-std) var(--ease);
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--ink);
+    transition: background var(--dur-std) var(--ease), box-shadow var(--dur-std) var(--ease);
   }
   .site-header[data-scrolled] {
-    background: rgba(8, 20, 39, 0.95);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 20px rgba(8, 20, 39, 0.06);
   }
   .site-header__bar {
     display: flex;
@@ -92,7 +93,7 @@ const links = [
     height: var(--header-h);
   }
   .site-header__logo {
-    color: var(--white);
+    color: var(--ink);
   }
   .site-nav__list {
     display: flex;
@@ -101,7 +102,7 @@ const links = [
   .site-nav__link {
     font-size: var(--fs-sm);
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--steel-600);
     padding: 0.4rem 0.2rem;
     position: relative;
     transition: color var(--dur-std) var(--ease);
@@ -117,7 +118,7 @@ const links = [
     transition: width var(--dur-std) var(--ease);
   }
   .site-nav__link:hover {
-    color: var(--white);
+    color: var(--ink);
   }
   .site-nav__link:hover::after {
     width: 100%;
@@ -131,21 +132,21 @@ const links = [
     display: inline-flex;
     padding: 3px;
     border-radius: var(--r-pill);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(8, 20, 39, 0.05);
+    border: 1px solid rgba(8, 20, 39, 0.08);
   }
   .lang-switch__opt {
     font-size: var(--fs-xs);
     font-weight: 600;
     padding: 0.28rem 0.7rem;
     border-radius: var(--r-pill);
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--steel-600);
     transition: all var(--dur-std) var(--ease);
     line-height: 1.4;
   }
   .lang-switch__opt.is-active {
-    background: var(--white);
-    color: var(--ink);
+    background: var(--fig-ink);
+    color: var(--white);
   }
   .site-header__cta {
     padding: 0.55rem 1.15rem;
@@ -155,7 +156,7 @@ const links = [
   .nav-toggle {
     display: none;
     padding: 0.4rem;
-    color: var(--white);
+    color: var(--ink);
     border-radius: var(--r-sm);
   }
   /* Icons are rendered by the child <Icon> component, so they fall outside this
@@ -175,8 +176,10 @@ const links = [
     flex-direction: column;
     gap: 1rem;
     padding: 1.25rem var(--gutter) 2rem;
-    background: var(--ink);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
   }
   .mobile-menu[data-open] {
     display: flex;
@@ -190,8 +193,8 @@ const links = [
     padding: 0.85rem 0;
     font-size: 1.1rem;
     font-weight: 500;
-    color: var(--white);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    border-bottom: 1px solid var(--steel-100);
   }
   .mobile-menu__cta {
     width: 100%;

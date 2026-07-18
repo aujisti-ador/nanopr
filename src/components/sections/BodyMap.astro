@@ -1,7 +1,6 @@
 ---
 import type { Dict } from '../../i18n/config';
 import Icon from '../Icon.astro';
-import PlaceholderImage from '../PlaceholderImage.astro';
 interface Props { dict: Dict; }
 const { dict } = Astro.props;
 const b = dict.bodyMap;
@@ -9,13 +8,41 @@ const b = dict.bodyMap;
 <section class="bodymap on-dark" aria-labelledby="bodymap-title">
   <div class="container bodymap__grid">
     <div class="bodymap__media reveal">
-      <PlaceholderImage
-        ratio="4 / 5"
-        tone="dark"
-        icon="physique"
-        label={b.imageAlt}
-        dims="Recommended 900×1125px · app body-map or 3D render"
-      />
+      <div class="bodyscan" role="img" aria-label={b.imageAlt}>
+        <svg class="bodyscan__svg" viewBox="0 0 280 360" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="bscan" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e4572e" stop-opacity="0.9" />
+              <stop offset="0.42" stop-color="#f4a23b" stop-opacity="0.85" />
+              <stop offset="0.68" stop-color="#7c5cff" stop-opacity="0.85" />
+              <stop offset="1" stop-color="#12b5d6" stop-opacity="0.9" />
+            </linearGradient>
+            <clipPath id="bodyclip">
+              <path d="M140 18c14 0 24 10 24 24 0 9-4 15-9 19 13 3 22 11 26 24l12 44c2 8-9 12-12 4l-9-28-3 40 8 96c1 10-15 11-17 1l-11-70h-8l-11 70c-2 10-18 9-17-1l8-96-3-40-9 28c-3 8-14 4-12-4l12-44c4-13 13-21 26-24-5-4-9-10-9-19 0-14 10-24 24-24Z" />
+            </clipPath>
+          </defs>
+          <!-- silhouette base -->
+          <g clip-path="url(#bodyclip)">
+            <rect x="0" y="0" width="280" height="360" fill="rgba(255,255,255,0.07)" />
+            <rect x="0" y="0" width="280" height="360" fill="url(#bscan)" opacity="0.22" />
+            <!-- scan sweep line -->
+            <rect x="0" y="150" width="280" height="3" fill="rgba(255,255,255,0.5)" />
+          </g>
+          <path d="M140 18c14 0 24 10 24 24 0 9-4 15-9 19 13 3 22 11 26 24l12 44c2 8-9 12-12 4l-9-28-3 40 8 96c1 10-15 11-17 1l-11-70h-8l-11 70c-2 10-18 9-17-1l8-96-3-40-9 28c-3 8-14 4-12-4l12-44c4-13 13-21 26-24-5-4-9-10-9-19 0-14 10-24 24-24Z"
+            fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+          <!-- zone markers -->
+          <g class="bodyscan__dots">
+            <circle cx="140" cy="112" r="4" fill="#e4572e" />
+            <circle cx="140" cy="150" r="4" fill="#f4a23b" />
+            <circle cx="140" cy="196" r="4" fill="#12b5d6" />
+          </g>
+        </svg>
+        <ul class="bodyscan__legend">
+          <li><span style="background:#e4572e"></span>{dict.metrics.items[3].name}</li>
+          <li><span style="background:#f4a23b"></span>{dict.metrics.items[2].name}</li>
+          <li><span style="background:#12b5d6"></span>{dict.metrics.items[11].name}</li>
+        </ul>
+      </div>
     </div>
     <div class="bodymap__copy reveal">
       <span class="eyebrow">{b.eyebrow}</span>
@@ -46,6 +73,49 @@ const b = dict.bodyMap;
     max-width: 380px;
     width: 100%;
     margin-inline: auto;
+  }
+  .bodyscan {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: var(--r-xl);
+    background: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: var(--shadow-lg);
+  }
+  .bodyscan__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 30px rgba(0, 194, 199, 0.25));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bodyscan__svg .bodyscan__dots circle { animation: pulse 2.8s ease-in-out infinite; }
+    .bodyscan__dots circle:nth-child(2) { animation-delay: -0.9s; }
+    .bodyscan__dots circle:nth-child(3) { animation-delay: -1.8s; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  .bodyscan__legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .bodyscan__legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .bodyscan__legend span {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
   }
   .section-title, .bodymap__copy .section-intro { color: var(--white); }
   .bodymap__copy .section-intro { color: rgba(255,255,255,0.74); }

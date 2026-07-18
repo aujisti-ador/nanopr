@@ -5,20 +5,6 @@
 
 /* ---------- Fonts (self-hosted, subset WOFF2) ---------- */
 @font-face {
-  font-family: 'Sora';
-  src: url('/fonts/sora-600.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Sora';
-  src: url('/fonts/sora-700.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-  font-style: normal;
-}
-@font-face {
   font-family: 'Inter';
   src: url('/fonts/inter-400.woff2') format('woff2');
   font-weight: 400;
@@ -75,6 +61,11 @@
   --slate-800: #1e2a3a;
   --white: #ffffff;
 
+  /* Apple-style neutrals — big figures, quiet labels, soft surface */
+  --fig-ink: #1d1d1f;
+  --fig-label: #86868b;
+  --surface: #f5f5f7;
+
   /* Accent — teal = health/data signature */
   --accent: #00c2c7;
   --accent-600: #00a0a6;
@@ -104,7 +95,7 @@
   --danger: #e5484d;
 
   /* Typography */
-  --font-display: 'Sora', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-display: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
   --font-body: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
 
   --fs-display: clamp(2.5rem, 6vw, 4.5rem);
@@ -131,7 +122,7 @@
   /* Layout */
   --container: 1200px;
   --gutter: clamp(1rem, 5vw, 2rem);
-  --section-y: clamp(4rem, 10vw, 8rem);
+  --section-y: clamp(5.5rem, 9vw, 8rem);
 
   /* Radius */
   --r-sm: 8px;
@@ -178,15 +169,18 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  /* Only Inter 400/500/600 are shipped — never faux-bold a missing 700,
+     fall back to the real 600 face instead. */
+  font-synthesis: none;
 }
 :lang(bn) {
-  --font-display: 'Noto Sans Bengali', 'Sora', system-ui, sans-serif;
+  --font-display: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
   --font-body: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
   line-height: 1.8;
 }
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -304,6 +298,53 @@ button {
 .btn--accent:hover {
   background: var(--accent-600);
   color: var(--white);
+}
+/* Solid dark pill — the primary action on light backgrounds */
+.btn--dark {
+  background: var(--fig-ink);
+  color: var(--white);
+  box-shadow: 0 10px 26px rgba(8, 20, 39, 0.22);
+}
+.btn--dark:hover {
+  background: #000;
+  color: var(--white);
+  transform: translateY(-1px);
+}
+.on-dark .btn--dark {
+  background: var(--white);
+  color: var(--fig-ink);
+}
+.on-dark .btn--dark:hover {
+  background: var(--steel-050);
+  color: var(--fig-ink);
+}
+/* Quiet text link with a trailing arrow that nudges on hover */
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.35rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--ink);
+  transition: color var(--dur-std) var(--ease);
+}
+.btn-link svg {
+  transition: transform var(--dur-std) var(--ease);
+}
+.btn-link:hover {
+  color: var(--accent-600);
+}
+.btn-link:hover svg {
+  transform: translateX(4px);
+}
+.on-dark .btn-link {
+  color: var(--white);
+}
+.on-dark .btn-link:hover {
+  color: var(--accent);
 }
 .btn--ghost {
   border: 1.5px solid currentColor;

@@ -20,7 +20,7 @@
   "hero": {
     "eyebrow": "Nano Processor · NPSWS 002",
     "title": "Your whole body, in one step.",
-    "subtitle": "A smart body composition scale that reads 13 health metrics — from body fat to heart rate — and syncs them to your phone in under 30 seconds.",
+    "subtitle": "Thirteen indicators. One step. A complete body health assessment, synchronized flawlessly to your devices in under 30 seconds.",
     "ctaPrimary": "Where to buy",
     "ctaSecondary": "Explore the metrics",
     "trustLine": "Backed by a 3-year guarantee",
@@ -41,10 +41,22 @@
   },
   "stats": {
     "items": [
-      { "value": "13", "label": "Body metrics measured" },
-      { "value": "180 kg", "label": "Weight capacity" },
-      { "value": "< 30s", "label": "Per full reading" },
-      { "value": "3 yr", "label": "Guarantee" }
+      {
+        "value": "13",
+        "label": "Body metrics measured"
+      },
+      {
+        "value": "180 kg",
+        "label": "Weight capacity"
+      },
+      {
+        "value": "< 30s",
+        "label": "Per full reading"
+      },
+      {
+        "value": "3 yr",
+        "label": "Guarantee"
+      }
     ]
   },
   "metrics": {
@@ -55,19 +67,71 @@
     "countLabel": "body metrics",
     "whyLabel": "Why it matters",
     "items": [
-      { "icon": "weight", "name": "Weight", "why": "Precise to 0.05 kg, from 200 g up to 180 kg (400 lb)." },
-      { "icon": "bmi", "name": "BMI", "why": "Your body mass index, calculated instantly from weight and height." },
-      { "icon": "fat", "name": "Body Fat %", "why": "Track real fat loss instead of guessing from the scale number." },
-      { "icon": "muscle", "name": "Muscle Mass", "why": "More muscle means a faster metabolism and more energy burned at rest." },
-      { "icon": "visceral", "name": "Visceral Fat", "why": "The fat around your organs — a key marker for long-term health risk." },
-      { "icon": "bmr", "name": "BMR", "why": "The calories your body burns at rest, to plan nutrition accurately." },
-      { "icon": "metabolic", "name": "Metabolic Age", "why": "How your metabolism compares to your actual age." },
-      { "icon": "score", "name": "Body Score", "why": "A single at-a-glance rating of your overall body composition." },
-      { "icon": "physique", "name": "Physique Type", "why": "Classifies your build across body types, from slim to muscular." },
-      { "icon": "heart", "name": "Heart Rate", "why": "A resting heart-rate reading, right from the platform." },
-      { "icon": "protein", "name": "Protein", "why": "Reflects muscle quality and how well nutrition supports your body." },
-      { "icon": "hydration", "name": "Hydration", "why": "Total body-water percentage — hydration underpins nearly every function." },
-      { "icon": "bone", "name": "Bone Mass", "why": "An estimate of bone-mineral content to gauge structural strength." }
+      {
+        "icon": "weight",
+        "name": "Weight",
+        "why": "Precise to 0.05 kg, from 200 g up to 180 kg (400 lb)."
+      },
+      {
+        "icon": "bmi",
+        "name": "BMI",
+        "why": "Your body mass index, calculated instantly from weight and height."
+      },
+      {
+        "icon": "fat",
+        "name": "Body Fat %",
+        "why": "Track real fat loss instead of guessing from the scale number."
+      },
+      {
+        "icon": "muscle",
+        "name": "Muscle Mass",
+        "why": "More muscle means a faster metabolism and more energy burned at rest."
+      },
+      {
+        "icon": "visceral",
+        "name": "Visceral Fat",
+        "why": "The fat around your organs — a key marker for long-term health risk."
+      },
+      {
+        "icon": "bmr",
+        "name": "BMR",
+        "why": "The calories your body burns at rest, to plan nutrition accurately."
+      },
+      {
+        "icon": "metabolic",
+        "name": "Metabolic Age",
+        "why": "How your metabolism compares to your actual age."
+      },
+      {
+        "icon": "score",
+        "name": "Body Score",
+        "why": "A single at-a-glance rating of your overall body composition."
+      },
+      {
+        "icon": "physique",
+        "name": "Physique Type",
+        "why": "Classifies your build across body types, from slim to muscular."
+      },
+      {
+        "icon": "heart",
+        "name": "Heart Rate",
+        "why": "A resting heart-rate reading, right from the platform."
+      },
+      {
+        "icon": "protein",
+        "name": "Protein",
+        "why": "Reflects muscle quality and how well nutrition supports your body."
+      },
+      {
+        "icon": "hydration",
+        "name": "Hydration",
+        "why": "Total body-water percentage — hydration underpins nearly every function."
+      },
+      {
+        "icon": "bone",
+        "name": "Bone Mass",
+        "why": "An estimate of bone-mineral content to gauge structural strength."
+      }
     ]
   },
   "bodyMap": {
@@ -85,9 +149,21 @@
     "eyebrow": "How it works",
     "title": "Three steps, thirty seconds",
     "steps": [
-      { "num": "01", "title": "Step on, barefoot", "body": "Stand on the four brushed-steel electrodes. The scale wakes and weighs you the instant you step up." },
-      { "num": "02", "title": "Tetra-polar sensors read your body", "body": "A safe, imperceptible signal passes through your body. Muscle and water conduct it easily; fat resists it — that difference becomes your composition." },
-      { "num": "03", "title": "See everything in the app", "body": "Results sync over Bluetooth or Wi-Fi in seconds, saved to your profile and charted over time." }
+      {
+        "num": "01",
+        "title": "Step on, barefoot",
+        "body": "Stand on the four brushed-steel electrodes. The scale wakes and weighs you the instant you step up."
+      },
+      {
+        "num": "02",
+        "title": "Tetra-polar sensors read your body",
+        "body": "A safe, imperceptible signal passes through your body. Muscle and water conduct it easily; fat resists it — that difference becomes your composition."
+      },
+      {
+        "num": "03",
+        "title": "See everything in the app",
+        "body": "Results sync over Bluetooth or Wi-Fi in seconds, saved to your profile and charted over time."
+      }
     ],
     "biaNote": "Powered by bioelectrical impedance analysis (BIA) — the same technique used in professional body-composition assessment."
   },
@@ -96,51 +172,129 @@
     "title": "Your progress, beautifully tracked",
     "intro": "The free Nano Processor app (iOS & Android) stores every reading, charts your trends, and keeps the whole family on one scale.",
     "features": [
-      { "title": "Unlimited family profiles", "body": "The scale recognises each person automatically and keeps their data private and separate." },
-      { "title": "Trends over time", "body": "Day, week, month and year graphs so you can see the direction, not the noise." },
-      { "title": "Syncs with your health apps", "body": "Connect to Apple Health and Google Health Connect to keep everything in one place." },
-      { "title": "Bluetooth 5.0 + Wi-Fi", "body": "Sync right beside the scale, or let Wi-Fi upload readings on its own." }
+      {
+        "title": "Unlimited family profiles",
+        "body": "The scale recognises each person automatically and keeps their data private and separate."
+      },
+      {
+        "title": "Trends over time",
+        "body": "Day, week, month and year graphs so you can see the direction, not the noise."
+      },
+      {
+        "title": "Syncs with your health apps",
+        "body": "Connect to Apple Health and Google Health Connect to keep everything in one place."
+      },
+      {
+        "title": "Bluetooth 5.0 + Wi-Fi",
+        "body": "Sync right beside the scale, or let Wi-Fi upload readings on its own."
+      }
     ],
     "storeAppleAlt": "Download on the App Store",
     "storeGoogleAlt": "Get it on Google Play",
     "screensAlt": "Nano Processor app showing the body-composition dashboard, trend graphs and multiple user profiles"
   },
   "trust": {
-    "eyebrow": "Built to be trusted",
-    "title": "Precision you can rely on",
-    "intro": "Medical-grade hardware and honest measurement — the details that separate a real body-composition tool from an ordinary scale.",
-    "points": [
-      { "stat": "0.05 kg", "label": "Graduation", "desc": "High-resolution load cells resolve to 0.05 kg / 0.1 lb." },
-      { "stat": "4", "label": "Electrode sensors", "desc": "Advanced tetra-polar array for a more complete reading." },
-      { "stat": "180 kg", "label": "Capacity", "desc": "Supports 200 g to 180 kg (400 lb)." },
-      { "stat": "3 yr", "label": "Guarantee", "desc": "Backed by a 3-year manufacturer guarantee." }
+    "kicker": "Uncompromising Hardware",
+    "title": "Crafted like a precision instrument.",
+    "intro": "True luxury is felt in the materials. We've engineered the NPSWS 002 with premium-grade components, both seen and unseen.",
+    "cards": [
+      {
+        "icon": "glass",
+        "title": "5 mm Ultra-Tempered Glass",
+        "body": "An uncompromising crystalline foundation. Meticulously sculpted with CNC-milled edges for a remarkably smooth, premium feel in hand."
+      },
+      {
+        "icon": "electrode",
+        "title": "Mirrored Bio-Conductors",
+        "body": "Zero-resistance, mirror-polished electrodes that sit perfectly flush with the glass surface for seamless contact and flawless data transmission."
+      },
+      {
+        "icon": "display",
+        "title": "High-Intensity Luminous Display",
+        "body": "Crisp, brilliant metrics that shine clearly through the glass surface. Perfectly readable from any angle, under any lighting."
+      },
+      {
+        "icon": "shield",
+        "title": "Over-Engineered Structural ABS",
+        "body": "A reinforced, heavy-duty composite backing engineered to easily handle weight forces far safely without flexing or fatiguing."
+      },
+      {
+        "icon": "chip",
+        "title": "Precision, inside and out.",
+        "body": "We don't compromise where you can't see. From highly responsive copper load cells to gold-plated contact points, every micro-component is built for medical-grade endurance."
+      }
     ],
-    "materials": "Tempered, medical-grade toughened glass · Bluetooth 5.0 + dual-band Wi-Fi · overload & low-voltage indicators · auto-off in 30 s.",
-    "marksLabel": "Product carries the following markings",
-    "marks": ["CE", "UKCA", "FCC", "RoHS", "FDA", "WEEE"]
+    "marksLabel": "Certified & compliant",
+    "marks": [
+      "CE",
+      "UKCA",
+      "FCC",
+      "RoHS",
+      "FDA",
+      "WEEE"
+    ]
   },
   "specs": {
     "eyebrow": "Technical specifications",
     "title": "The complete spec sheet",
     "boxNote": "Straight from the box",
-    "boxFront": "Packaging — front",
+    "boxFront": "Packaging, front",
     "boxBack": "On-box specifications panel",
     "boxAltFront": "Nano Processor NPSWS 002 retail box front — body composition analyzer",
     "boxAltBack": "Nano Processor NPSWS 002 box back showing the full technical specification panel",
     "rows": [
-      { "label": "Model", "value": "NPSWS 002" },
-      { "label": "Capacity", "value": "200 g – 180 kg (0.4 – 400 lb)" },
-      { "label": "Graduation", "value": "0.05 kg / 0.1 lb" },
-      { "label": "Units", "value": "kg / lb / st" },
-      { "label": "Measurement", "value": "Tetra-polar BIA (4 electrodes)" },
-      { "label": "Metrics", "value": "13 body-composition metrics" },
-      { "label": "Platform", "value": "Medical-grade toughened glass" },
-      { "label": "Display", "value": "Large-format luminous backlit LED" },
-      { "label": "Connectivity", "value": "Bluetooth 5.0 + dual-band Wi-Fi" },
-      { "label": "Compatibility", "value": "Android 6.0+ / iOS 11.0+" },
-      { "label": "Power", "value": "2 × AAA (auto-off 30 s)" },
-      { "label": "Operating range", "value": "5–35 °C, ≤ 90% RH non-condensing" },
-      { "label": "Guarantee", "value": "3 years" }
+      {
+        "label": "Model",
+        "value": "NPSWS 002"
+      },
+      {
+        "label": "Capacity",
+        "value": "200 g – 180 kg (0.4 – 400 lb)"
+      },
+      {
+        "label": "Graduation",
+        "value": "0.05 kg / 0.1 lb"
+      },
+      {
+        "label": "Units",
+        "value": "kg / lb / st"
+      },
+      {
+        "label": "Measurement",
+        "value": "Tetra-polar BIA (4 electrodes)"
+      },
+      {
+        "label": "Metrics",
+        "value": "13 body-composition metrics"
+      },
+      {
+        "label": "Platform",
+        "value": "Medical-grade toughened glass"
+      },
+      {
+        "label": "Display",
+        "value": "Large-format luminous backlit LED"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Bluetooth 5.0 + dual-band Wi-Fi"
+      },
+      {
+        "label": "Compatibility",
+        "value": "Android 6.0+ / iOS 11.0+"
+      },
+      {
+        "label": "Power",
+        "value": "2 × AAA (auto-off 30 s)"
+      },
+      {
+        "label": "Operating range",
+        "value": "5–35 °C, ≤ 90% RH non-condensing"
+      },
+      {
+        "label": "Guarantee",
+        "value": "3 years"
+      }
     ]
   },
   "lifestyle": {
@@ -213,6 +367,12 @@
     "hours": "Sun–Thu, 8:00 AM – 5:00 PM",
     "rights": "All rights reserved.",
     "companyName": "Nano Processor — Biomedical Research & Development Co.",
+    "originTitle": "Manufacturing & Technical Origin",
+    "origin": {
+      "company": "CMF Research and Development Co., Ltd.",
+      "facility": "Facility: Unit 020, 3/F, Phase-2, Kwai Shing Industrial Building",
+      "address": "42–46 Tai Lin Pai Road, Kwai Chung, Hong Kong"
+    },
     "disclaimer": "The NPSWS 002 is a consumer wellness device. Body-composition readings are estimates for personal tracking and are not a substitute for professional medical advice, diagnosis or treatment."
   }
 }

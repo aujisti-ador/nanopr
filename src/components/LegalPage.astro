@@ -1,0 +1,66 @@
+---
+/**
+ * Lightweight shell for the upcoming legal pages (Privacy, Terms, Warranty).
+ * These are published stubs so the footer links resolve cleanly; full policy
+ * copy is dropped into the <slot> as it is finalised.
+ */
+import { getDict } from '../i18n/config';
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props {
+  title: string;
+  intro: string;
+}
+const { title, intro } = Astro.props;
+const locale = 'en';
+const dict = getDict(locale);
+---
+<BaseLayout dict={dict} locale={locale}>
+  <section class="legal section">
+    <div class="container legal__inner">
+      <a class="legal__back" href="/">← Back to Nano Processor</a>
+      <span class="eyebrow">Legal</span>
+      <h1 class="legal__title">{title}</h1>
+      <p class="legal__intro">{intro}</p>
+      <div class="legal__body">
+        <slot />
+      </div>
+      <p class="legal__note">
+        This page is being finalised. For any question in the meantime, email
+        <a href="mailto:info@nanoprocessor.net">info@nanoprocessor.net</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { background: var(--white); }
+  .legal__inner { max-width: 760px; margin-inline: auto; }
+  .legal__back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--steel-600);
+  }
+  .legal__back:hover { color: var(--accent-600); }
+  .legal__title {
+    font-size: var(--fs-h1);
+    color: var(--fig-ink);
+    margin-bottom: 1rem;
+  }
+  .legal__intro {
+    font-size: var(--fs-lead);
+    color: var(--steel-600);
+  }
+  .legal__body { margin-top: 1.5rem; color: var(--slate-800); }
+  .legal__body :global(h2) { font-size: var(--fs-h3); margin: 1.75rem 0 0.5rem; }
+  .legal__body :global(p) { color: var(--steel-600); margin-bottom: 0.75rem; }
+  .legal__note {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--steel-100);
+    font-size: var(--fs-sm);
+    color: var(--steel-600);
+  }
+  .legal__note a { color: var(--accent-600); font-weight: 600; }
+</style>

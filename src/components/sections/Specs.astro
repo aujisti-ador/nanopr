@@ -2,8 +2,8 @@
 import type { Dict } from '../../i18n/config';
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import boxFront from '../../assets/box-front.webp';
-import boxBack from '../../assets/box-back.webp';
+import boxFront from '../../assets/box-3d-front.webp';
+import boxBack from '../../assets/box-3d-back.webp';
 interface Props { dict: Dict; }
 const { dict } = Astro.props;
 const s = dict.specs;
@@ -83,14 +83,10 @@ const s = dict.specs;
     border-radius: var(--r-md);
     background: var(--white);
   }
-  /* Slight zoom + clip trims the thin photo edges (residual background at the
-     box corners) so every card reads as a clean packaging shot. */
   .box-card__media :global(img) {
     width: 100%;
     height: auto;
     display: block;
-    transform: scale(1.06);
-    transform-origin: center;
   }
   .box-card figcaption {
     margin-top: 0.6rem;
